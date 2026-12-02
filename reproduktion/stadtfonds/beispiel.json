@@ -1,0 +1,51 @@
+{
+  "periode": "2030 – rein arithmetische Einperiodenprobe",
+  "waehrungsuntereinheit": "frei gewählte Recheneinheit",
+  "fonds": [
+    {
+      "stadt": "DE-WUE",
+      "land": "DEU",
+      "kasse": 150,
+      "offene_faellige_verpflichtungen": 20,
+      "pflichtreserve": 40
+    }
+  ],
+  "empfaengerkonten": {
+    "lieferant_schweinfurt": 0,
+    "lieferant_wuerzburg": 0
+  },
+  "projekte": [
+    {
+      "id": "DE_Inland_orte_als_beispiel",
+      "stadt": "DE-SW",
+      "land": "DEU",
+      "empfaenger": "lieferant_schweinfurt",
+      "eignung_geprueft": true,
+      "eig02_status": "nicht_anwendbar",
+      "belegte_istlieferung_unbezahlt": 100
+    },
+    {
+      "id": "lokales_testprojekt",
+      "stadt": "DE-WUE",
+      "land": "DEU",
+      "empfaenger": "lieferant_wuerzburg",
+      "eignung_geprueft": true,
+      "eig02_status": "nicht_anwendbar",
+      "belegte_istlieferung_unbezahlt": 100
+    }
+  ],
+  "freiwillige_auftraege": [
+    {
+      "beleg": "TEST-1",
+      "fonds": "DE-WUE",
+      "projekt": "DE_Inland_orte_als_beispiel",
+      "genehmigter_maximalbetrag": 100
+    },
+    {
+      "beleg": "TEST-2",
+      "fonds": "DE-WUE",
+      "projekt": "lokales_testprojekt",
+      "genehmigter_maximalbetrag": 100
+    }
+  ]
+}

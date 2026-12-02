@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use these data or this code, please cite it as below."
+title: "PM World – open model calculation for 193 economies (kernel 1.9.7, stage 3)"
+version: "1.9.7-stufe3"
+date-released: "2026-12-01"
+authors:
+  - given-names: "Ahmet"
+    family-names: "Ase"
+url: "https://pm-world.pages.dev"
+repository-code: "https://github.com/Ase-Labs-Ahmet-Ase/pm-world"
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: >-
+  Open, reproducible model calculation for 193 countries: retrospective 2006–2024
+  (checked against World Bank data for 185 countries) and projection 2027–2100.
+  Six model series show how recording hidden wages and profits and a citizen fund
+  affect purchasing power, nutrition, public budgets and cities. Model calculations,
+  not forecasts.
+keywords:
+  - economic modelling
+  - informal economy
+  - shadow economy
+  - taxation
+  - citizen fund
+  - food security
+  - public finance
+  - open data

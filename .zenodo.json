@@ -1,0 +1,35 @@
+{
+  "title": "PM World – open model calculation for 193 economies (kernel 1.9.7, stage 3)",
+  "upload_type": "software",
+  "description": "<p>Open, reproducible model calculation for 193 countries: retrospective 2006–2024 (checked against World Bank data for 185 countries) and projection 2027–2100. Six model series show how recording hidden wages and profits and a citizen fund affect purchasing power, nutrition, public budgets and cities. Model calculations, not forecasts.</p><p>License: code under MIT; model results, documentation and texts under CC BY 4.0 (see LICENSE-DATA.md); third-party source data under their original terms.</p><p>Portal with all figures, countries and rules: <a href=\"https://pm-world.pages.dev\">https://pm-world.pages.dev</a></p>",
+  "creators": [
+    {
+      "name": "Ase, Ahmet"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "economic modelling",
+    "informal economy",
+    "shadow economy",
+    "taxation",
+    "citizen fund",
+    "food security",
+    "public finance",
+    "open data"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://pm-world.pages.dev",
+      "relation": "isDocumentedBy",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://github.com/Ase-Labs-Ahmet-Ase/pm-world",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    }
+  ],
+  "language": "eng",
+  "version": "1.9.7-stufe3"
+}

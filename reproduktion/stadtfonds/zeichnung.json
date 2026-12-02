@@ -1,0 +1,30 @@
+{
+  "fonds": "DE-WUE",
+  "land": "DEU",
+  "eig_herkunftsgebiet": "DE-WUE",
+  "tranche": "TEST-U1",
+  "kasse_anfang": 150,
+  "faellig": 20,
+  "pflichtreserve": 40,
+  "auftraege": [
+    {
+      "zahlbeleg": "Z1",
+      "forderung": "EMISSION-1",
+      "zahlungsgrund": "kapitalzeichnung",
+      "projektort": "DE-SW",
+      "projektland": "DEU",
+      "empfaenger": "Emittentenkasse",
+      "anlageobjekt": "Werk",
+      "geprueft_faelliger_gesamtbetrag": 60,
+      "freiwillig_genehmigt": 60,
+      "eignung_geprueft": true,
+      "emission": {
+        "preis_je_anteil": 2,
+        "eig02": "geprueft",
+        "bestand_gesamt": 100,
+        "bestand_auswaertig": 0,
+        "emittentengebiet": "DE-SW"
+      }
+    }
+  ]
+}

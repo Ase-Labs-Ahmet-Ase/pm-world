@@ -1,0 +1,28 @@
+{
+  "status": "Frei gewählter Rechenfall zur Funktionsprüfung. Die 5 WE geschützter Lohn je Abrechnung dienen nur als Beispiel. Die Regel bestimmt noch keine Höhe. Empirische Daten zur Gesamtdeckung wären je Einrichtung nötig.",
+  "zeitraum": "Ein Beispielmonat",
+  "einheit": "WE",
+  "abrechnungsgruppen": [
+    {
+      "abrechnungen": 1,
+      "lohn_nach_abgabe": 25,
+      "geschuetzter_persoenlicher_lohn": 5,
+      "persoenliche_buergerauszahlung": 12,
+      "anrechenbare_haftkosten_mit_unterkunft": 40
+    },
+    {
+      "abrechnungen": 1,
+      "lohn_nach_abgabe": 25,
+      "geschuetzter_persoenlicher_lohn": 5,
+      "persoenliche_buergerauszahlung": 12,
+      "anrechenbare_haftkosten_mit_unterkunft": 10
+    }
+  ],
+  "werkstatt": {
+    "verkaeufe_an_externe": 180,
+    "verkaeufe_an_andere_oeffentliche_stellen": 30,
+    "ausgaben_mit_bruttoloehnen": 220
+  },
+  "uebrige_anstaltsausgaben_ohne_werkstatt": 100,
+  "sonstige_externe_einnahmen_ohne_haftkostenbeitraege": 0
+}

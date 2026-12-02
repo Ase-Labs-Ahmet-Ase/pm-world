@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+reproduktion/instrument/*.zip
+neu/

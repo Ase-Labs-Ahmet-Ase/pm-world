@@ -1,0 +1,95 @@
+{
+  "bezugsprojekte": [
+    {
+      "id": "DE_Ke",
+      "name": "Deutschland–Kenia · Reparatur, Berufsausbildung, Agrartechnik",
+      "sponsor": "DEU",
+      "receiver": "KEN",
+      "start": 2033,
+      "years": 12,
+      "annual": 0.42,
+      "local_cost": 0.28,
+      "knowhow": 0.3,
+      "offtake": 0.115,
+      "discount": 0.035,
+      "sector": 0,
+      "decay": 0.045
+    },
+    {
+      "id": "JP_VN",
+      "name": "Japan–Vietnam · Wasser, Technik und Komponenten",
+      "sponsor": "JPN",
+      "receiver": "VNM",
+      "start": 2034,
+      "years": 14,
+      "annual": 0.51,
+      "local_cost": 0.33,
+      "knowhow": 0.26,
+      "offtake": 0.14,
+      "discount": 0.025,
+      "sector": 1,
+      "decay": 0.04
+    },
+    {
+      "id": "FR_EG",
+      "name": "Frankreich–Ägypten · Wassertechnik und Dienste",
+      "sponsor": "FRA",
+      "receiver": "EGY",
+      "start": 2035,
+      "years": 11,
+      "annual": 0.26,
+      "local_cost": 0.3,
+      "knowhow": 0.28,
+      "offtake": 0.07,
+      "discount": 0.028,
+      "sector": 2,
+      "decay": 0.048
+    },
+    {
+      "id": "DE_Inland",
+      "name": "Würzburg–Schweinfurt · gemeinsames Dienstleistungsbudget",
+      "sponsor": "DEU",
+      "receiver": "DEU",
+      "start": 2030,
+      "years": 9,
+      "annual": 0.073,
+      "local_cost": 0.5,
+      "knowhow": 0.17,
+      "offtake": 0.021,
+      "discount": 0.02,
+      "sector": 2,
+      "decay": 0.065
+    }
+  ],
+  "sha_konfiguration": "ac2e7bbe32f82e9d3b90fbcb1c88b94a2a4050036e700bbcf016d5285a8d98cd",
+  "sha_modell": "9e630ba3f2edb997e21ea19fb1961574644020cb9fa3a953d182053fc615a0f0",
+  "pruefumfang": "Replay des unbesetzten Datenanschlusses auf geschlossenen Länderjournalen; keine dynamische neue Weltrechnung.",
+  "empirischer_effekt_auf_reale_produktion": null,
+  "gemessene_stadtfonds": 0,
+  "reihen": [
+    {
+      "lauf": "H_PLUS_UMBAU_REGEL",
+      "laenderjahre": 3667,
+      "unveraendertes_eingangsjournal_sha256": "2abdcd447f0f74faa592019d43bd3e5f0a1db3dff045363ef75ccf28cb57e7fe",
+      "buchbare_zusaetzliche_anlagen_aus_belegten_stadtdaten": 0
+    },
+    {
+      "lauf": "H_PLUS_UMBAU_REGEL50",
+      "laenderjahre": 3667,
+      "unveraendertes_eingangsjournal_sha256": "2f028cf7e2b9d2246b769aa07dc0479dc7db194fcfb6ce6d22b6ea6cc42691e6",
+      "buchbare_zusaetzliche_anlagen_aus_belegten_stadtdaten": 0
+    },
+    {
+      "lauf": "PLUS_UMBAU_REGEL",
+      "laenderjahre": 14282,
+      "unveraendertes_eingangsjournal_sha256": "6bd3801f7457f475f2908553c5831814123ff45857076874031eb74179198630",
+      "buchbare_zusaetzliche_anlagen_aus_belegten_stadtdaten": 0
+    },
+    {
+      "lauf": "PLUS_UMBAU_REGEL50",
+      "laenderjahre": 14282,
+      "unveraendertes_eingangsjournal_sha256": "ff34c4a05c41625dcacabc1de25da530d09a233aba52fb9edff149396829ee70",
+      "buchbare_zusaetzliche_anlagen_aus_belegten_stadtdaten": 0
+    }
+  ]
+}

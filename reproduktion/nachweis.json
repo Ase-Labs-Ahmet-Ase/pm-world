@@ -1,0 +1,265 @@
+{
+  "datum": "2026-11-29",
+  "primaerlaeufe": [
+    "H_PLUS_UMBAU_NAHRUNG_Q500_REGEL",
+    "H_PLUS_UMBAU_NAHRUNG_Q500_REGEL50",
+    "PLUS_UMBAU_NAHRUNG_Q500_REGEL",
+    "PLUS_UMBAU_NAHRUNG_Q500_REGEL50"
+  ],
+  "referenzen": [
+    "KR_ROHNE",
+    "KR_OHNE2100"
+  ],
+  "regel": {
+    "bezeichnung": "S-08 · Geld für ausreichende Ernährung nach gezielter Hilfe, eine Person je 500",
+    "messspalte": "unter_kalibrierter_kaufkraftgrenze_zielhilfe_mio",
+    "nenner": 500,
+    "schwelle": 0.002,
+    "sperre_einschliesslich": true,
+    "unter_schwelle": "voller zulässiger Zuschlag",
+    "messung": "Anteil der Menschen eines Landes, deren Kaufkraft nach gezielter Hilfe unter der je Land an Ernährungsdaten geeichten Grenze liegt. Maßgeblich ist das letzte abgeschlossene Jahr.",
+    "erste_periode": "Ohne Vorjahresmessung ist im ersten Jahr (2006 und 2027) vorsorglich gesperrt. Das ist eine Modellannahme; zwei Kontrollläufe geben das erste Jahr frei.",
+    "freiwillige_vorhaben": "Ab der Schwelle warten auch freiwillige zivile Industrieumstellung und gemeinsame örtliche Investitionsvorhaben. Die reguläre Hilfe für Menschen läuft weiter.",
+    "vergleichsgroesse": "Die örtliche Linie aus Warenkorb und Wohnkosten wird daneben ausgewiesen und steuert nichts."
+  },
+  "weltjahre": 279,
+  "laenderjahre": 53847,
+  "laender_je_jahr": 193,
+  "panel185": {
+    "weltbank_indikator": "NY.GDP.MKTP.KD",
+    "weltbank_datenstand": "2026-11-11",
+    "quelle_sha256": "7c8f64185a196bcd8de0701af1a162905a80a1995fb9b7069f3d2db73286c88f",
+    "laenderzahl": 185,
+    "ausgeschlossene_modelllaender": [
+      "DJI",
+      "ERI",
+      "LIE",
+      "PRK",
+      "SMR",
+      "SSD",
+      "SYR",
+      "YEM"
+    ],
+    "beobachtetes_bip_2006_konstante_usd_2015": 58383953164350.32,
+    "unterschied": "193er Index mit modellierten Ländergrößen und gemeinsamem Startnenner ohne PM. Das 185er Panel verwendet in sämtlichen Jahren und Varianten dieselben beobachteten Gewichte von 2006. Seine Hauptspalten normieren jeden Landespfad auf den eigenen 2006er Wert. Die letzten beiden Spalten teilen die beiden PM-Pfade durch den Landesstart ohne PM."
+  },
+  "rohquellen": {
+    "KR_ROHNE": {
+      "roh_sha256": "f13fcb5f958d930d104acb08cfe04eb36e88d6be8348fead81a597a7d0d788fa",
+      "vergleich_ohne": "KR_ROHNE",
+      "laender": 193,
+      "jahre": 19,
+      "laenderjahre": 3667
+    },
+    "H_PLUS_UMBAU_NAHRUNG_Q500_REGEL": {
+      "roh_sha256": "dbbe5654bfc93801f89833de38f028518fc5f7d45bc4a18783153650b0b07eec",
+      "vergleich_ohne": "KR_ROHNE",
+      "laender": 193,
+      "jahre": 19,
+      "laenderjahre": 3667
+    },
+    "H_PLUS_UMBAU_NAHRUNG_Q500_REGEL50": {
+      "roh_sha256": "a4917a9a1245adbec4e411b8a31c6c9235d1396041a147980d41676539ecbd5d",
+      "vergleich_ohne": "KR_ROHNE",
+      "laender": 193,
+      "jahre": 19,
+      "laenderjahre": 3667
+    },
+    "KR_OHNE2100": {
+      "roh_sha256": "7c643919d2421a59969efcb7f17912d5919ec3f49ab40518d45110dffe3a9cb9",
+      "vergleich_ohne": "KR_OHNE2100",
+      "laender": 193,
+      "jahre": 74,
+      "laenderjahre": 14282
+    },
+    "PLUS_UMBAU_NAHRUNG_Q500_REGEL": {
+      "roh_sha256": "c281e7f10e8a489702261ac096cefaed82fe42d7ed17557c538aaace1025c228",
+      "vergleich_ohne": "KR_OHNE2100",
+      "laender": 193,
+      "jahre": 74,
+      "laenderjahre": 14282
+    },
+    "PLUS_UMBAU_NAHRUNG_Q500_REGEL50": {
+      "roh_sha256": "7dfb74e90ebf17a35456910f6d354b0190c0551fdf4023e2cbd06f9eb3368cc2",
+      "vergleich_ohne": "KR_OHNE2100",
+      "laender": 193,
+      "jahre": 74,
+      "laenderjahre": 14282
+    }
+  },
+  "daten_sha256": {
+    "welt.csv": "26a3c7d67f8e5d4e1f3152649616b2b36b30167f2a4383ec208b086b644e0dca",
+    "vergleich185.csv": "f88a41e84c1653142d11f8201bd7d1127653814bb36c6f8e6019d140c3a071a2",
+    "gewichte185.csv": "eafdddc160cd839c280d0c1a10b78965fb49374457c366779717aeee9d325933",
+    "felder.json": "7d4ee4fe1954f4cf1faa41d0e3907ac9b82a88e6a11f24f1be400a684f25ad2f",
+    "nebenrechnungen.md": "c1e3cc22930ef1b3e3ed7cad730fc02aa3aa8c5d9886d5138ea5e4dccf38ad0e",
+    "laender/KR_ROHNE.csv.gz": "130c62973b1a05d105b715f7c4d97d92620fe97c3518adb693b7418752f9a59c",
+    "laender/H_PLUS_UMBAU_NAHRUNG_Q500_REGEL.csv.gz": "ef357d199b0a83c8004de199702bcf58753661d7b95ebf13033134ed319cb13a",
+    "laender/H_PLUS_UMBAU_NAHRUNG_Q500_REGEL50.csv.gz": "4e94eec9a0cec2009a26f2682a401f7c3bd364d38a9331df6445ec603cf40ff1",
+    "laender/KR_OHNE2100.csv.gz": "6337d593ef76b70b6e103f4dc91f72f6cc2455b6279a19343c8f849b4f1d9399",
+    "laender/PLUS_UMBAU_NAHRUNG_Q500_REGEL.csv.gz": "6bafce6cee77c6d0d3dbc07485f9cc531e386b185354a2ef0a31ee1f0fbef720",
+    "laender/PLUS_UMBAU_NAHRUNG_Q500_REGEL50.csv.gz": "b8b985337fa46b8c663a5062286cfcaa87f0f7513f04533acaadabbd9ef4ab56"
+  },
+  "instrument_quellzip_sha256": "e85a78086dad851eae6fe93a8c90841624be980a194625588ea065088447e358",
+  "hauptlaeufe": [
+    {
+      "lauf": "H_PLUS_UMBAU_NAHRUNG_Q500_REGEL",
+      "hist_q": 0.0,
+      "s08_nenner": 500,
+      "gleichheit_sperrt": true,
+      "start_frei": false,
+      "mass": "ausreichende Ernährung",
+      "jahre": [
+        2006,
+        2026
+      ],
+      "felder": 477,
+      "roharchiv": {
+        "datei": "H_PLUS_UMBAU_NAHRUNG_Q500_REGEL.json.gz",
+        "bytes": 11538838,
+        "sha256": "dbbe5654bfc93801f89833de38f028518fc5f7d45bc4a18783153650b0b07eec"
+      }
+    },
+    {
+      "lauf": "H_PLUS_UMBAU_NAHRUNG_Q500_REGEL50",
+      "hist_q": 0.5,
+      "s08_nenner": 500,
+      "gleichheit_sperrt": true,
+      "start_frei": false,
+      "mass": "ausreichende Ernährung",
+      "jahre": [
+        2006,
+        2026
+      ],
+      "felder": 477,
+      "roharchiv": {
+        "datei": "H_PLUS_UMBAU_NAHRUNG_Q500_REGEL50.json.gz",
+        "bytes": 11607402,
+        "sha256": "a4917a9a1245adbec4e411b8a31c6c9235d1396041a147980d41676539ecbd5d"
+      }
+    },
+    {
+      "lauf": "PLUS_UMBAU_NAHRUNG_Q500_REGEL",
+      "hist_q": 0.0,
+      "s08_nenner": 500,
+      "gleichheit_sperrt": true,
+      "start_frei": false,
+      "mass": "ausreichende Ernährung",
+      "jahre": [
+        2027,
+        2100
+      ],
+      "felder": 477,
+      "roharchiv": {
+        "datei": "PLUS_UMBAU_NAHRUNG_Q500_REGEL.json.gz",
+        "bytes": 42165539,
+        "sha256": "c281e7f10e8a489702261ac096cefaed82fe42d7ed17557c538aaace1025c228"
+      }
+    },
+    {
+      "lauf": "PLUS_UMBAU_NAHRUNG_Q500_REGEL50",
+      "hist_q": 0.5,
+      "s08_nenner": 500,
+      "gleichheit_sperrt": true,
+      "start_frei": false,
+      "mass": "ausreichende Ernährung",
+      "jahre": [
+        2027,
+        2100
+      ],
+      "felder": 477,
+      "roharchiv": {
+        "datei": "PLUS_UMBAU_NAHRUNG_Q500_REGEL50.json.gz",
+        "bytes": 42511896,
+        "sha256": "7dfb74e90ebf17a35456910f6d354b0190c0551fdf4023e2cbd06f9eb3368cc2"
+      }
+    }
+  ],
+  "kontrolllaeufe_startannahme": [
+    {
+      "lauf": "H_PLUS_UMBAU_NAHRUNG_Q500_STARTFREI_REGEL",
+      "hist_q": 0.0,
+      "s08_nenner": 500,
+      "gleichheit_sperrt": true,
+      "start_frei": true,
+      "mass": "ausreichende Ernährung",
+      "jahre": [
+        2006,
+        2026
+      ],
+      "felder": 477,
+      "roharchiv": {
+        "datei": "H_PLUS_UMBAU_NAHRUNG_Q500_STARTFREI_REGEL.json.gz",
+        "bytes": 11571169,
+        "sha256": "88b5169a90f5305fef90d84fc27e9cacedeea60ace44d46b51a817329f72eae3"
+      }
+    },
+    {
+      "lauf": "PLUS_UMBAU_NAHRUNG_Q500_STARTFREI_REGEL",
+      "hist_q": 0.0,
+      "s08_nenner": 500,
+      "gleichheit_sperrt": true,
+      "start_frei": true,
+      "mass": "ausreichende Ernährung",
+      "jahre": [
+        2027,
+        2100
+      ],
+      "felder": 477,
+      "roharchiv": {
+        "datei": "PLUS_UMBAU_NAHRUNG_Q500_STARTFREI_REGEL.json.gz",
+        "bytes": 42202873,
+        "sha256": "8707aa82beb66e31dc21b7eec2b69bd2704b10ebeab7ae026741b48ecc14d4bc"
+      }
+    }
+  ],
+  "pruefung": {
+    "kassen": "In allen sechs Läufen liegt jede der 50 Kassenprüfungen unter 1e-6.",
+    "messung": "Die Quote im Lauf stimmt je Land und Jahr mit der Auswertung des Rechenpakets überein (größte Abweichung 0).",
+    "sperre": "In jedem Länderjahr ist genau dann gesperrt, wenn die Ernährungsquote des Vorjahrs mindestens 0,002 beträgt.",
+    "wiederholung": "Ein zweiter vollständiger Rechengang ergab in allen gemeinsamen Feldern dieselben Werte.",
+    "gegenpruefung": "Eine zweite, unabhängige Prüfung von Programmtext und Läufen fand keinen Rechenfehler.",
+    "grenzen": [
+      "Das Städtenetz und ein Zuschlag im Handelsausgleich folgen weiter dem früheren Hungermaß am Geld; beide steuern die Sperre nicht.",
+      "Die Ernährungsgrenze schätzt Kaufkraft in sieben Einkommensgruppen je Land. Sie beobachtet keine Mahlzeiten und keine einzelnen Personen.",
+      "Stadtfonds und Haftkosten sind Beispielrechnungen und gehen nicht in die sechs Reihen ein."
+    ]
+  },
+  "mitglieder_sha256": {
+    "LESEN.md": "75c7f8fc6a46227c2addc911caa40039a0dd45faa88dc3cf6314dbbd1cfb587b",
+    "aktuelle_daten.py": "73dfb0ad47cef90606c8a370814b4f4a8c93eef374cb72d421ffa217972a41a9",
+    "felder.json": "7d4ee4fe1954f4cf1faa41d0e3907ac9b82a88e6a11f24f1be400a684f25ad2f",
+    "gewichte185.csv": "eafdddc160cd839c280d0c1a10b78965fb49374457c366779717aeee9d325933",
+    "instrument/Methode.md": "e69210879ac50caae94db79af50f39216b2e7970751b684a296bd983e79a1668",
+    "instrument/hilfen/ernaehrung.py": "ded07aa22c85173b785a281f6c731b939fe0bba575cac0db5ec6784239fe31c5",
+    "instrument/hilfen/historienplan.py": "6e929a0f3f49e240b7fe7c5d1a4fbf27cdab9a989dd3bfe4ccdd66eca698208a",
+    "instrument/hilfen/restbasis.py": "829ea99f44420daae41af2e6a7bc643221ecd7425561e62655d1a40444acf5d8",
+    "instrument/hilfen/spaet.py": "6aebae1168fcc333323662e504e7e7caf137939dae0dfc0d2028e4b38b6989c2",
+    "instrument/messung_s08.py": "11804b45dc46474db8d2aae9ce7614a6e5a2ac9ac5a32d0ec0c4c6f804671ce8",
+    "instrument/prueflauf.py": "476b3b9d70d4e2ce261aad62a877bc05cfc2928f073c25cd4ca8a6d08072f05d",
+    "instrument/regel.py": "30ea4303e0d1fa2c44ac9c8b738a0e42888e91b44e51e67a6e4bb9664eb0057f",
+    "instrument/regel_b2.py": "7fc9fc3538a3ec8aa758d4d775d5770293e719749beebaf853fef12b9bf6decd",
+    "instrument/stufe2.py": "27bfc56424b3a86a6c22a74dfe7834a91238e5ef9839036e93ae3fb4bfc2a94e",
+    "instrument/stufe3.py": "e54db937990ab5544e840ba623164b00c1808a68c056b2fd9104da5cfa6e057d",
+    "laender/H_PLUS_UMBAU_NAHRUNG_Q500_REGEL.csv.gz": "ef357d199b0a83c8004de199702bcf58753661d7b95ebf13033134ed319cb13a",
+    "laender/H_PLUS_UMBAU_NAHRUNG_Q500_REGEL50.csv.gz": "4e94eec9a0cec2009a26f2682a401f7c3bd364d38a9331df6445ec603cf40ff1",
+    "laender/KR_OHNE2100.csv.gz": "6337d593ef76b70b6e103f4dc91f72f6cc2455b6279a19343c8f849b4f1d9399",
+    "laender/KR_ROHNE.csv.gz": "130c62973b1a05d105b715f7c4d97d92620fe97c3518adb693b7418752f9a59c",
+    "laender/PLUS_UMBAU_NAHRUNG_Q500_REGEL.csv.gz": "6bafce6cee77c6d0d3dbc07485f9cc531e386b185354a2ef0a31ee1f0fbef720",
+    "laender/PLUS_UMBAU_NAHRUNG_Q500_REGEL50.csv.gz": "b8b985337fa46b8c663a5062286cfcaa87f0f7513f04533acaadabbd9ef4ab56",
+    "nebenrechnungen.md": "c1e3cc22930ef1b3e3ed7cad730fc02aa3aa8c5d9886d5138ea5e4dccf38ad0e",
+    "pruefen.py": "891f72a90e642f1b9122b9788950865c28c693e29fd66291871b1a43e9f97ca9",
+    "stadtfonds/Abdeckungspruefung.json": "5cc779d265df111bd3e2bfbfcb7982bd25ff0da1862f6394e90f50e2e7c5cc29",
+    "stadtfonds/Befund.md": "166e5f4e87c9420ef40b3658b1e65b93ab8913846784f608699e9e67b3b0b104",
+    "stadtfonds/beispiel.json": "798ce22d6d7fba868ef0b82c51c3e4215b8be9943f9385dada6a6464c981d451",
+    "stadtfonds/datenpruefung.py": "8cc0927b42b71cac0bf833afd6acb2104f1d91aa8b89b2e3f9013347f221f3aa",
+    "stadtfonds/fonds_anschluss.py": "d6d3e0d45e1c07d4fa8361d68d28bb3d58d6068c977aa6e6c427885b855415e0",
+    "stadtfonds/fortschreiben.py": "bfddb7a08a1b71461b3913f927ae2e559cac8cbd0e3ce7ee905de6843edaec8c",
+    "stadtfonds/zeichnung.json": "47c9570f7fd0aeef71a6938d872454a8c9d3a79da40e2d16637817e489587653",
+    "vergleich185.csv": "f88a41e84c1653142d11f8201bd7d1127653814bb36c6f8e6019d140c3a071a2",
+    "vollzug/pruefen_vollzug.py": "85782d503f96938df625b52df3e968faca918ee4f07c90a56cfa8e203bda3d6f",
+    "vollzug/vollzug.py": "f9ccc500b70c862a0edfcb87e08e680bcc3b1935d06b1bc3a2aefd34bbd70f5d",
+    "vollzug/vollzug_beispiel.json": "ecac752987ec4a2f3175ebf15c6f060791c5448a0ccb95b13acfa67155a57dbc",
+    "welt.csv": "26a3c7d67f8e5d4e1f3152649616b2b36b30167f2a4383ec208b086b644e0dca"
+  }
+}
