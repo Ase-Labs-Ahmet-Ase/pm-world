@@ -6,6 +6,7 @@ date-released: "2026-12-01"
 authors:
   - given-names: "Ahmet"
     family-names: "Ase"
+doi: "10.5281/zenodo.24759685"
 url: "https://pm-world.pages.dev"
 repository-code: "https://github.com/Ase-Labs-Ahmet-Ase/pm-world"
 license:

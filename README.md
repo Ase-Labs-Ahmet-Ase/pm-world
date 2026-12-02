@@ -1,5 +1,7 @@
 # PM World – an open model calculation for 193 economies
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24759685.svg)](https://doi.org/10.5281/zenodo.24759685)
+
 **What changes when hidden income becomes visible?** PM World is an open, reproducible model calculation for 193 countries.
 It follows what happens to purchasing power, nutrition, public budgets and cities when wages and profits that are currently
 hidden are recorded and a fixed share flows into a citizen fund.
@@ -81,7 +83,12 @@ The terms of each source apply. Please cite the source when you reuse them.
 
 ## Cite
 
-See `CITATION.cff`. A DOI will be added here once the archive is on Zenodo.
+Ahmet Ase (2026): *PM World – open model calculation for 193 economies* (version 1.9.7-stufe3). Zenodo.
+https://doi.org/10.5281/zenodo.24759686
+
+- Always the latest version: https://doi.org/10.5281/zenodo.24759685
+- This version (1.9.7-stufe3): https://doi.org/10.5281/zenodo.24759686
+- Machine-readable: `CITATION.cff`
 
 ## License
 
