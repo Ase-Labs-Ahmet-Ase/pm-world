@@ -112,10 +112,11 @@ The terms of each source apply. Please cite the source when you reuse them.
 ## Cite
 
 Ahmet Ase (2026): *PM World – open model calculation for 193 economies* (version 1.9.8-korrektur). Zenodo.
-https://doi.org/10.5281/zenodo.24759685
+https://doi.org/10.5281/zenodo.24789873
 
 - Always the latest version: https://doi.org/10.5281/zenodo.24759685
 - Current correction release: https://github.com/Ase-Labs-Ahmet-Ase/pm-world/releases/tag/v1.9.8-korrektur
+- Current correction edition (1.9.8-korrektur): https://doi.org/10.5281/zenodo.24789873
 - Archived previous version (1.9.7-stufe3): https://doi.org/10.5281/zenodo.24759686
 - Machine-readable: `CITATION.cff`
 
@@ -128,7 +129,7 @@ https://doi.org/10.5281/zenodo.24759685
 ---
 
 **Deutsch:** PM World ist eine offene, nachrechenbare Modellrechnung für 193 Länder. Alle Zahlen, Länderseiten und Regeln:
-https://pm-world.pages.dev · Film: https://youtu.be/NJsFGmDE5i0 · Anleitung zum Nachrechnen: `reproduktion/LESEN.md`.
+https://pm-world.pages.dev · Film zur früheren Fassung 1.9.7: https://youtu.be/NJsFGmDE5i0 · Anleitung zum Nachrechnen: `reproduktion/LESEN.md`.
 
 **Türkçe:** PM World, 193 ülke için açık ve yeniden hesaplanabilir bir model hesabıdır. Tüm rakamlar, ülkeler ve kurallar:
-https://pm-world.pages.dev · Film: https://youtu.be/7ifpXZuguSg
+https://pm-world.pages.dev · Önceki 1.9.7 sürümünün filmi: https://youtu.be/7ifpXZuguSg
