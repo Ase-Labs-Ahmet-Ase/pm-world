@@ -1,0 +1,72 @@
+{
+  "rohquellen": {
+    "KR_ROHNE": {
+      "roh_sha256": "691e9a65f28e8338213d31c0a48fe9aa3896fa3bf4789d700bb21de101f67de1",
+      "roh_inhalt_sha256": "9eb95c68a300d05e6628cd306f432bda79f54457ae08a46895b9df7aa2618685",
+      "vergleich_ohne": "KR_ROHNE",
+      "laender": 193,
+      "jahre": 19,
+      "laenderjahre": 3667
+    },
+    "H_PLUS_UMBAU_NAHRUNG_Q500_REGEL": {
+      "roh_sha256": "317bb59d684163ab1ab01cef09dc90e0e0d389df8b4221d34011410b79ad4498",
+      "roh_inhalt_sha256": "f81859f1f72b029abfa66f0ac3ed3ce328d646c4c604bc2ba7b73917dd6e0e8d",
+      "vergleich_ohne": "KR_ROHNE",
+      "laender": 193,
+      "jahre": 19,
+      "laenderjahre": 3667
+    },
+    "H_PLUS_UMBAU_NAHRUNG_Q500_REGEL50": {
+      "roh_sha256": "1f51053e517a77806007ba0724b540a62c0b0d4cb590b95dcf5c2e5aadc2d7f5",
+      "roh_inhalt_sha256": "98523af0593d840ce003bc16eb561eb2fae1d3a25ba7f4f1bc012bc56e70bfbe",
+      "vergleich_ohne": "KR_ROHNE",
+      "laender": 193,
+      "jahre": 19,
+      "laenderjahre": 3667
+    },
+    "KR_OHNE2100": {
+      "roh_sha256": "ee1ebc30e0f3aa016f0183277e3135a0caa9a24b3cc1b3ba90dcb5be47eee645",
+      "roh_inhalt_sha256": "cab850c21a7269152cdfa79bc2a935294f3f3f8d51c51189a548554c8e4f1545",
+      "vergleich_ohne": "KR_OHNE2100",
+      "laender": 193,
+      "jahre": 74,
+      "laenderjahre": 14282
+    },
+    "PLUS_UMBAU_NAHRUNG_Q500_REGEL": {
+      "roh_sha256": "dbe33d01963c0326a546188f8e4e2825018912c321c3b5533efd227144a019cc",
+      "roh_inhalt_sha256": "5c81898c8e160b49092a0aa76e9bc84fc5562d073907e894756ccb5410c3f046",
+      "vergleich_ohne": "KR_OHNE2100",
+      "laender": 193,
+      "jahre": 74,
+      "laenderjahre": 14282
+    },
+    "PLUS_UMBAU_NAHRUNG_Q500_REGEL50": {
+      "roh_sha256": "abaf9a7f6ace070c528cc8063d13680535cc91aa622b4cd1a344ee80c5e180f0",
+      "roh_inhalt_sha256": "5b11eb4fae360bd7368912e5412098f276a1e178a5004dcdae0ecb402fbaf1d2",
+      "vergleich_ohne": "KR_OHNE2100",
+      "laender": 193,
+      "jahre": 74,
+      "laenderjahre": 14282
+    }
+  },
+  "panel185": {
+    "weltbank_indikator": "NY.GDP.MKTP.KD",
+    "weltbank_datenstand": "2026-11-11",
+    "quelle_sha256": "7c8f64185a196bcd8de0701af1a162905a80a1995fb9b7069f3d2db73286c88f",
+    "laenderzahl": 185,
+    "ausgeschlossene_modelllaender": [
+      "DJI",
+      "ERI",
+      "LIE",
+      "PRK",
+      "SMR",
+      "SSD",
+      "SYR",
+      "YEM"
+    ],
+    "beobachtetes_bip_2006_konstante_usd_2015": 58383953164350.32,
+    "unterschied": "193er Index mit modellierten Ländergrößen und gemeinsamem Startnenner ohne PM. Das 185er Panel verwendet in sämtlichen Jahren und Varianten dieselben beobachteten Gewichte von 2006. Seine Hauptspalten normieren jeden Landespfad auf den eigenen 2006er Wert. Die letzten beiden Spalten teilen die beiden PM-Pfade durch den Landesstart ohne PM."
+  },
+  "weltjahre": 279,
+  "laenderjahre": 53847
+}

@@ -19,7 +19,7 @@ werden Teil des Schnappschusses), nach() läuft NACH patch_b2 (dessen eigener Co
 
 FELDER = ('st2_lohn_staat st2_stadt_soll st2_stadt_budget st2_stadt_bezahlt st2_stadt_offen st2_geb_kosten st2_geb_rate '
           'st2_geb_soll st2_geb_ein st2_geb_ueberschuss st2_geb_luecke st2_lohnfaktor st2_stadt_geb st2_stadtwerke st2_stadt_ueberschuss '
-          'st2_3p_stadt st2_bau_budget st2_bau_bezahlt st2_wohnungen st2_miete st2_3p_rueck st2_vorrat').split()
+          'st2_3p_stadt st2_bau_budget st2_bau_bezahlt st2_wohnungen st2_miete st2_3p_rueck st2_vorrat st2_vorrat_anfang st2_vorrat_infrastruktur st2_vorrat_wohnen st2_vorrat_neu st2_vorrat_anpassung').split()
 
 
 def _ersetzer(quelle):
@@ -64,8 +64,10 @@ def _st2_lohnfaktor(working, gini, phase, spread, bloecke):
         _st2_dauer=float(_st2.get('dauer_3p',0.)); _st2_wziel=float(_st2.get('wohn_ziel',.45)); _st2_mz=float(_st2.get('miete',.04))
         _st2_wab=float(_st2.get('wohn_abschreibung',.02)); _st2_hg=float(_st2.get('hunger_pause_3p',0.))
         _st2_wohnungen=np.zeros(n); _st2_vorrat=np.zeros(n); _st2_bau_budget=np.zeros(n); _st2_bau_bezahlt=np.zeros(n)
+        _st2_vorrat_anfang=np.zeros(n); _st2_vorrat_infra_budget=np.zeros(n); _st2_vorrat_infrastruktur=np.zeros(n); _st2_vorrat_anpassung=np.zeros(n)
         _st2_miete=np.zeros(n); _st2_3p_stadt=np.zeros(n); _st2_c3=np.zeros(n); _st2_3p_rueck=np.zeros(n); _st2_wohn_real=np.zeros(n)
         def liquid():''')
+    einmal('            start_br,start_gr,start_mr=', '            _st2_vorrat_anfang=_st2_vorrat.copy(); _st2_vorrat_anpassung=np.zeros(n)\n            start_br,start_gr,start_mr=')
     # P-08 nach Bereichen
     alt = "staatslohn_faktor=oeffentlicher_lohnfaktor(pop[:,1,:],d['gini'],phase,p['wage_spread'],s.get('staat_bloecke'))"
     einmal(alt, "staatslohn_faktor=(_st2_lohnfaktor(pop[:,1,:],d['gini'],phase,p['wage_spread'],_st2['bloecke']) if _st2.get('bloecke') else "
@@ -103,11 +105,14 @@ def _st2_lohnfaktor(working, gini, phase, spread, bloecke):
             F[:,2]-=_st2_miete; M+=_st2_miete
 ''')
     # OFF-03: Die Stadt zahlt ihren Investitionsanteil aus dem, was nach ihren laufenden Aufgaben übrig ist (vor regel_b2)
-    einmal('            aid_demand = np.minimum(A,', '''            _st2_stadt_budget=np.minimum(np.maximum(0.,M-local_target-bildung_gemeinde_ausgabe),_st2_stadt_soll)
+    einmal('            aid_demand = np.minimum(A,', '''            _st2_vorrat_anpassung=np.maximum(0.,_st2_vorrat-np.maximum(M,0.))
+            _st2_vorrat=np.minimum(_st2_vorrat,np.maximum(M,0.))
+            _st2_stadt_budget=np.minimum(np.maximum(0.,M-local_target-bildung_gemeinde_ausgabe),_st2_stadt_soll)
+            _st2_vorrat_infra_budget=np.minimum(_st2_vorrat,_st2_stadt_budget)
+            _st2_vorrat-=_st2_vorrat_infra_budget
             M-=_st2_stadt_budget;G+=_st2_stadt_budget;budgets[:,P_INVEST]+=_st2_stadt_budget
             # Drei Punkte an die Stadt: Was nach dem Investitionsanteil frei ist, vergibt sie als Bauaufträge für Wohnungen
             # (Land der Stadt, Aufträge an Firmen im Land), bis zur geplanten Bestandsgröße
-            _st2_vorrat=np.minimum(_st2_vorrat,np.maximum(M,0.))
             _st2_bau_budget=float(_st2_dauer>0)*np.minimum(np.minimum(np.maximum(0.,M-local_target-bildung_gemeinde_ausgabe),_st2_vorrat),
                                                           np.maximum(0.,_st2_wziel*nominal-_st2_wohnungen*price))
             M-=_st2_bau_budget;G+=_st2_bau_budget;budgets[:,P_INVEST]+=_st2_bau_budget
@@ -116,6 +121,8 @@ def _st2_lohnfaktor(working, gini, phase, spread, bloecke):
     einmal('            G -= government_market\n', '''            _st2_q=np.clip(ratio(paid[:, P_INVEST], budgets[:, P_INVEST]),0,1)
             _st2_zurueck=pay(G,_st2_stadt_budget*(1-_st2_q));M+=_st2_zurueck;_st2_stadt_bezahlt=_st2_stadt_budget-_st2_zurueck
             _st2_bz=pay(G,_st2_bau_budget*(1-_st2_q));M+=_st2_bz;_st2_bau_bezahlt=_st2_bau_budget-_st2_bz
+            _st2_vorrat_infrastruktur=_st2_vorrat_infra_budget*_st2_q
+            _st2_vorrat+=_st2_vorrat_infra_budget-_st2_vorrat_infrastruktur
             _st2_vorrat=np.maximum(0.,_st2_vorrat-_st2_bau_bezahlt)
             G -= government_market
 ''')
@@ -165,7 +172,8 @@ def _st2_lohnfaktor(working, gini, phase, spread, bloecke):
                 st2_geb_luecke=_st2_u,st2_lohnfaktor=_st2_lohnfaktor_ist,st2_stadt_geb=_st2_sg_ein,st2_stadtwerke=_st2_sw,
                 st2_stadt_ueberschuss=_st2_stadt_ueberschuss,st2_3p_stadt=_st2_3p_stadt,st2_bau_budget=_st2_bau_budget,
                 st2_bau_bezahlt=_st2_bau_bezahlt,st2_wohnungen=_st2_wohnungen*price,st2_miete=_st2_miete,st2_3p_rueck=_st2_3p_rueck,
-                st2_vorrat=_st2_vorrat,''')
+                st2_vorrat=_st2_vorrat,st2_vorrat_anfang=_st2_vorrat_anfang,st2_vorrat_infrastruktur=_st2_vorrat_infrastruktur,
+                st2_vorrat_wohnen=_st2_bau_bezahlt,st2_vorrat_neu=_st2_3p_stadt,st2_vorrat_anpassung=_st2_vorrat_anpassung,''')
     return box[0]
 
 
@@ -185,6 +193,8 @@ def nach(source):
            'rententopf+=_sr; rt_zufluss=_sr.copy(); _st2_c3=_st2_dauer*(join>0)*np.where(_st2_hg>0,s08_freigabe,True)*np.minimum(np.maximum(0.,.03*_e0-_sr-_ss),np.maximum(B,0.)); '
            'B-=_st2_c3; M+=_st2_c3; _st2_3p_stadt+=_st2_c3; _st2_vorrat+=_st2_c3')
     einmal('citizen_new=citizen_new-rt_zufluss-_ss', 'citizen_new=citizen_new-rt_zufluss-_ss-_st2_c3')
+    # B-04: Die Basis enthält alle bis hier abgezweigten Drei-Punkte-Mittel, einschließlich der Stadt.
+    einmal('_b04B=B+_sr+_ss;', '_b04B=B+_sr+_ss+_st2_3p_stadt;', 2)
     # Messfeld: Erstverteilung im Bürgertopf nach allen drei Punkten (auch dem Stadtanteil)
     einmal('s3_buerger_erstverteilung=.75*(_e0+_s3e1+_s3e2)-_sr-_ss,', 's3_buerger_erstverteilung=.75*(_e0+_s3e1+_s3e2)-_sr-_ss-_st2_3p_stadt,')
     for k in (1, 2):

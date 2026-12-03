@@ -5,6 +5,7 @@ Sicherungslinie mit Warenkorb und Wohnen wird daneben als *_breit ausgewiesen un
 """
 import math
 import numpy as np
+import s08_steuerung as _s08steuerung
 
 def personenquote(kaeufe, menschen, hilfe, preis, keil, linie_real, streuung, laden):
     """Quellgleicher Zielhilfefall je_person.messen(grenze='linie')."""
@@ -60,7 +61,7 @@ def ernaehrungsquote(kaeufe, menschen, hilfe, preis, keil, linie_real, streuung,
     return np.sum(anzahl,axis=1)/summe, np.sum(n*vor_anteil,axis=1)/summe, anzahl
 
 
-def patch_s08(source):
+def patch_s08_basis(source):
     def einmal(a,b):
         nonlocal source
         if source.count(a)!=1:raise ValueError((a, source.count(a)))
@@ -129,3 +130,8 @@ def patch_s08(source):
             measurements = dict(s08_umbau_ruht=s08_umbau_ruht,s08_umbau_bestellt=budgets[:,P_CONVERT],s08_umbau_geliefert=buy[:,P_CONVERT].sum(1),s08_umbau_bezahlt=paid[:,P_CONVERT],s08_stadt_anfang=s08_pa,s08_stadt_neu=s08_pn,s08_stadt_ab=s08_pb,s08_stadt_ende=s08_pe,s08_stadt_bestellt=s08_stadt_bestellt,s08_stadt_bezahlt=s08_stadt_bezahlt,s08_stadt_rot_ist=s08_stadt_rot_ist,""")
 
     return source
+
+
+def patch_s08(source):
+    """Geltender Wiederanlauf; alternative Steuerung im Runner ausdrücklich wählbar."""
+    return _s08steuerung.patch(patch_s08_basis(source), _s08steuerung.MODE, 1.0)

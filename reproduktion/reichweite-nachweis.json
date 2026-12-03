@@ -1,0 +1,14 @@
+{
+  "einheit": "Mio. Menschen",
+  "methode": "Elementweise skalare Originalformel für finanzielle Ernährungsgrenze; gezahlte Hilfe erreicht 100/90/80 Prozent der modelliert adressierten Personen.",
+  "grenze": "Diese Tabelle ist eine nachträgliche Messsensitivität bei festgehaltenen Käufen und Zahlungswegen. Dynamische S-08-Rückwirkungen sind in getrennten Variantenläufen ausgewiesen.",
+  "welt_sha256": "b79b2c3989b82651624d724184612f3855425aa6cbd261705149c935e81a3c63",
+  "roharchive": {
+    "H_PLUS_UMBAU_NAHRUNG_Q500_REGEL": "317bb59d684163ab1ab01cef09dc90e0e0d389df8b4221d34011410b79ad4498",
+    "H_PLUS_UMBAU_NAHRUNG_Q500_REGEL50": "1f51053e517a77806007ba0724b540a62c0b0d4cb590b95dcf5c2e5aadc2d7f5",
+    "PLUS_UMBAU_NAHRUNG_Q500_REGEL": "dbe33d01963c0326a546188f8e4e2825018912c321c3b5533efd227144a019cc",
+    "PLUS_UMBAU_NAHRUNG_Q500_REGEL50": "abaf9a7f6ace070c528cc8063d13680535cc91aa622b4cd1a344ee80c5e180f0"
+  },
+  "scalar_max_abweichung_mio": 1.1368683772161603e-13,
+  "zeilen": 186
+}

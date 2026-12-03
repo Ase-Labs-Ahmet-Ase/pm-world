@@ -1,0 +1,56 @@
+[
+  {
+    "variante": "basis",
+    "start": 2028,
+    "end": 2057,
+    "hunger_mio_mittel": 3.028579866454193,
+    "oeff_aufgaben_offen_mrd_we_mittel": 3162.031760595304,
+    "reale_pc_wechsel_laender": 21,
+    "nominale_wechsel_laender": 21
+  },
+  {
+    "variante": "basis",
+    "start": 2058,
+    "end": 2100,
+    "hunger_mio_mittel": 0.17002761113798348,
+    "oeff_aufgaben_offen_mrd_we_mittel": 4529.921586194338,
+    "reale_pc_wechsel_laender": 42,
+    "nominale_wechsel_laender": 42
+  },
+  {
+    "variante": "basis",
+    "start": 2027,
+    "end": 2100,
+    "hunger_mio_mittel": 4.902648215347404,
+    "oeff_aufgaben_offen_mrd_we_mittel": 3931.3040980038995,
+    "reale_pc_wechsel_laender": 51,
+    "nominale_wechsel_laender": 51
+  },
+  {
+    "variante": "wiederanlauf",
+    "start": 2028,
+    "end": 2057,
+    "hunger_mio_mittel": 2.710263535954335,
+    "oeff_aufgaben_offen_mrd_we_mittel": 3132.795820468655,
+    "reale_pc_wechsel_laender": 7,
+    "nominale_wechsel_laender": 7
+  },
+  {
+    "variante": "wiederanlauf",
+    "start": 2058,
+    "end": 2100,
+    "hunger_mio_mittel": 0.11704680749434618,
+    "oeff_aufgaben_offen_mrd_we_mittel": 4447.181599434709,
+    "reale_pc_wechsel_laender": 41,
+    "nominale_wechsel_laender": 35
+  },
+  {
+    "variante": "wiederanlauf",
+    "start": 2027,
+    "end": 2100,
+    "hunger_mio_mittel": 4.742814911676158,
+    "oeff_aufgaben_offen_mrd_we_mittel": 3871.3730488895285,
+    "reale_pc_wechsel_laender": 44,
+    "nominale_wechsel_laender": 38
+  }
+]

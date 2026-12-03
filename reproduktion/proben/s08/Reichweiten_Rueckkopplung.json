@@ -1,0 +1,82 @@
+[
+  {
+    "historical": true,
+    "reach": 0.9,
+    "start": 2006,
+    "end": 2024,
+    "first_gate_change": {
+      "year": 2007,
+      "different_countries": 47,
+      "first_countries": [
+        "ALB",
+        "ARM",
+        "BIH",
+        "BLZ",
+        "BRB"
+      ]
+    },
+    "changed_gate_country_years": 1101,
+    "first_production_change_year": 2007,
+    "initial_production_exact_equal": true
+  },
+  {
+    "historical": true,
+    "reach": 0.8,
+    "start": 2006,
+    "end": 2024,
+    "first_gate_change": {
+      "year": 2007,
+      "different_countries": 54,
+      "first_countries": [
+        "ALB",
+        "ARM",
+        "BIH",
+        "BLZ",
+        "BRB"
+      ]
+    },
+    "changed_gate_country_years": 1603,
+    "first_production_change_year": 2007,
+    "initial_production_exact_equal": true
+  },
+  {
+    "historical": false,
+    "reach": 0.9,
+    "start": 2027,
+    "end": 2100,
+    "first_gate_change": {
+      "year": 2028,
+      "different_countries": 46,
+      "first_countries": [
+        "AFG",
+        "ARG",
+        "BEN",
+        "BLZ",
+        "BOL"
+      ]
+    },
+    "changed_gate_country_years": 978,
+    "first_production_change_year": 2028,
+    "initial_production_exact_equal": true
+  },
+  {
+    "historical": false,
+    "reach": 0.8,
+    "start": 2027,
+    "end": 2100,
+    "first_gate_change": {
+      "year": 2028,
+      "different_countries": 56,
+      "first_countries": [
+        "AFG",
+        "ARG",
+        "BEN",
+        "BIH",
+        "BLZ"
+      ]
+    },
+    "changed_gate_country_years": 1552,
+    "first_production_change_year": 2028,
+    "initial_production_exact_equal": true
+  }
+]

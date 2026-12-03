@@ -1,0 +1,92 @@
+S-08 – kontrollierte Varianten und Zielreichweite
+Stand: 3. Dezember 2026
+
+Die Läufe verwenden dieselben korrigierten Eingaben und Kernpatches. Es handelt
+sich um bedingte Modellrechnungen, nicht um beobachtete Reformwirkungen. Der Urheber hat am3. Dezember2026 den gestuften Dienstewiederanlauf gewählt.
+Die übrigen Varianten bleiben dokumentierte Gegenläufe, keine geltenden Regeln.
+
+Verglichene Regeln
+
+1. basis: Das Land ist frei, wenn seine Ernährungs-Kaufkraftquote im letzten
+   abgeschlossenen Jahr strikt unter 0,002 liegt. Gleichheit sperrt. Ohne
+   vergleichbaren Vorjahreswert ist das erste Jahr vorsorglich gesperrt.
+
+2. mittel2: Die Freigabe folgt dem Mittel der bis zu zwei letzten Abschlüsse.
+   Das dämpft Schaltwechsel, kann aber die Schutzpause nach einem akut schlechten
+   Vorjahr verzögern. Solche freien Länderjahre trotz Vorjahresquote>=0,002 werden
+   gesondert ausgewiesen. Diese Variante verändert die bisherige Schutzregel.
+
+3. hysterese: Ein freies Land wird weiter ab Quote>=0,002 gesperrt. Ein bereits
+   gesperrtes Land öffnet erst bei Quote<0,001 wieder. Das schützt die obere
+   Grenze, hält die Pause aber möglicherweise länger aufrecht.
+
+4. dienstegrad: Das strenge Schutzgate der Basis bleibt bestehen. Ausschließlich
+   die zusätzliche Finanzierung von Staats-/Gemeindediensten aus dem Bürgertopf
+   erhält unterhalb der Schwelle den Faktor clip(1-Quote/0,002,0,1). Ab Quote>=0,002
+   pausiert sie vollständig. Zuschläge und neue freiwillige Projekte bleiben
+   binär nach der ursprünglichen Schutzregel gesperrt.
+
+5. wiederanlauf: Dasselbe unveränderte Schutzgate. Nur der Dienstefaktor steigt
+   nach Wiederfreigabe um höchstens 0,25 pro Jahr: 0 -> 0,25 -> 0,50 -> 0,75 -> 1,
+   solange die Freigabe fortbesteht. Bei erneuter Schutzpause fällt er sofort auf
+   null. Dies begrenzt den Wiederanlauf dieser zusätzlichen Finanzierung, nicht
+   die gesamte öffentliche Finanzierung und nicht die Bürgerauszahlung um25%.
+
+Die neuen Zustände werden von der bestehenden internen Jahreswiederholung
+gesichert und zurückgesetzt. Probeläufe zur Bemessung der Staatshilfe dürfen
+weder Geschichte noch Hysteresestatus noch Dienstefaktor mehrfach fortschreiben.
+Grenztests und die gemessenen jährlichen Signale prüfen diese Eigenschaft.
+
+Zielreichweite 100/90/80 Prozent
+
+Die veröffentlichte skalare Referenzformel wird unverändert verwendet: Wo die
+Ernährungsgrenze höchstens der örtlichen Hilfelinie entspricht, lautet der
+Restanteil vorQuote*(1-Deckung*Reichweite). Andere Gruppenfälle behalten die
+ursprüngliche Formel. Die Gruppenbudgets bleiben aggregiert; die Reichweite
+modelliert schlechtere Zielzuordnung innerhalb der Einkommensgruppen, keine
+gesondert simulierten einzelnen Haushalte oder einfach verlorenes Geld.
+
+Zwei Arten von Ergebnissen sind strikt getrennt:
+- posthoc: Die Hilfe-Reichweite wird an demselben gespeicherten Makropfad
+  ausgewertet. Das ändert keine spätere Zahlung und keine spätere Sperre.
+- dynamisch: Die geänderte Quote wird in die nächste S-08-Entscheidung eingespeist.
+  Dadurch können Zuschläge, Projekte, Dienste, Einkommen und spätere Quoten
+  reagieren. Das sind eigenständige Gegenläufe.
+
+Die publizierte Referenz wird je Jahr unabhängig skalar gegen die tatsächlich
+im jeweiligen Lauf gespeicherte Quote geprüft. Ein zusätzlicher Vergleich
+zeigt, dass beim Reichweitenlauf die Erstjahrsproduktion unverändert bleibt,
+aber spätere Gates und Produktion tatsächlich abweichen.
+
+Bezugsfenster und Einheiten
+
+Rückschau 2006–2024 und Zukunft2027–2100 beginnen getrennt. Das Eröffnungsjahr
+wird zusätzlich zu den vollständigen Fenstern getrennt ausgewiesen. Für das
+Zukunftsscreening steht deshalb sowohl2027–2057 als auch2028–2057 bereit.
+
+Ernährung: Millionen Menschen mit modelliert zu geringer Kaufkraft für
+ausreichende Ernährung; keine gezählten Mahlzeiten. Menschenjahre summieren
+diese Größe über die angegebenen Jahre. Es ist keine Zahl verschiedener Personen.
+
+Geldwerte: rohe Modellgelder/2 = Milliarden WE; öffentliche Planaufgaben zu
+den jeweiligen Jahrespreisen. Produktion und Marktkäufe sind reale Größen.
+Reale Grundauszahlung pro Kopf wird aus der nominalen Landesauszahlung, dem
+jeweiligen Modellpreis und der Modellbevölkerung berechnet.
+
+Wechselmaß: Zwei aufeinanderfolgende absolute logarithmische Jahressprünge>0,15
+mit Vorzeichenwechsel. Ausgewiesen werden die Länder mit mindestens vier solchen
+Wechseln. Die nominale Landesauszahlung entspricht der früher verwendeten
+Zählweise; reale Auszahlung pro Kopf ist eine gesonderte Diagnose. Mittlere
+absolute Logänderungen sind ungewichtete Länderjahresmittel, kein nach
+Weltbevölkerung gewichteter individueller Einkommensindex.
+
+Entscheidungskriterien
+
+Eine ruhigere Kurve allein ist kein ausreichender Erfolg. Maßgeblich sind
+gleichzeitig Ernährungslücke, reale Käufe, bezahlte und offene öffentliche
+Aufgaben, Schutzgrenze, Reserven sowie Geld- und Eigentumserhaltung.
+
+Eine beidseitige Begrenzung der Bürgerauszahlung wurde nicht als halbe Lösung
+eingebaut. Sie benötigt eine ausdrücklich geregelte Glättungsrücklage mit
+Zuführung, Entnahme, Preis-/Bevölkerungsbezug und Aufnahme in sämtliche
+Kassenprüfungen. Eine unfinanzierte Untergrenze wäre keine gedeckte Korrektur.

@@ -26,3 +26,12 @@ Die Programme rechnen je Einzelperson und anschließend in den Institutionskonte
 python -B vollzug/pruefen_vollzug.py
 python -B vollzug/vollzug.py vollzug/vollzug_beispiel.json
 ```
+
+## Z-05 · Illustrativer Entzug neuer Bankkredite
+
+`kreditprobe.csv` vergleicht den freigegebenen Hauptlauf mit demselben Lauf ohne neue Bankkredite ab Reformbeginn. Die Probe benutzt nur den bereits vorhandenen Schalter `bank_neu_gesperrt`. Sie führt keine Ersatzfinanzierung ein und berechnet deshalb nicht die Wirkung einer finanzierten neuen Bankordnung. Im Jahr 2024 ändern sich die reale Erzeugung um −0,026 % und die Käufe je Person um −1,10 %; im Jahr 2100 um −0,419 % bzw. −0,353 %. Ernährungs- und Aufgabenwerte stehen je Jahr und mit unveränderten Einheiten in der Tabelle. `kreditprobe.json` nennt Quellen, Prüfsummen und Grenzen.
+
+```text
+python -B proben/kreditprobe.py --paket ENT_PACKTER_KERN --ausgabe AUSGABE
+python -B proben/kreditprobe.py --paket ENT_PACKTER_KERN --ausgabe AUSGABE --historisch
+```

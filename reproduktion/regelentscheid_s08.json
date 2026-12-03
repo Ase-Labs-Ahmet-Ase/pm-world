@@ -1,0 +1,17 @@
+{
+  "id": "N-41",
+  "date": "2026-12-03",
+  "kind": "decision",
+  "title": {
+    "de": "Gestufter Wiederanlauf zusätzlicher Dienstefinanzierung",
+    "en": "Gradual restart of additional service financing",
+    "tr": "Ek hizmet finansmanının kademeli yeniden başlaması"
+  },
+  "text": {
+    "de": "Nach einer S-08-Freigabe kehrt nur die zusätzliche Finanzierung öffentlicher Dienste aus dem Bürgertopf in Schritten von 25 Prozentpunkten pro Jahr zurück: 25, 50, 75 und 100 Prozent. Bei erneuter Hungersperre pausiert sie sofort vollständig und beginnt nach neuer Freigabe wieder bei 25 Prozent. Die binäre Schutzsperre für Zuschläge und neue freiwillige Vorhaben bleibt unverändert. Die reguläre Menschenhilfe läuft weiter. Dies begrenzt nicht die Änderung der Bürgerauszahlung um 25 Prozent.",
+    "en": "After S-08 clearance, only additional public-service financing from the Citizens Fund resumes in steps of 25 percentage points per year: 25, 50, 75 and 100 percent. A renewed hunger block pauses it immediately and completely; renewed clearance starts again at 25 percent. The binary protection gate for surcharges and new voluntary projects remains unchanged. Ordinary assistance to people continues. This does not cap changes in citizen payments at 25 percent.",
+    "tr": "S-08 serbest bırakıldıktan sonra yalnızca Yurttaş Fonunun kamu hizmetlerine ek finansmanı yılda 25 yüzde puanlık adımlarla geri döner: yüzde 25, 50, 75 ve 100. Açlık engeli tekrar oluşursa bu finansman hemen tamamen durur; yeniden serbest bırakıldığında yüzde 25 ile başlar. Ek vergiler ve yeni gönüllü projeler için ikili koruma eşiği değişmez. İnsanlara olağan yardım sürer. Bu kural yurttaş ödemesindeki değişimi yüzde 25 ile sınırlamaz."
+  },
+  "approval": "Vom Urheber am 3. Dezember 2026 ausdrücklich bestätigt: Gestuften Wiederanlauf übernehmen.",
+  "comparison": "Vorteile und Kosten sind in variantenvergleich.csv/.json dokumentiert. Langfristige Auszahlungsschwingungen werden nicht vollständig beseitigt."
+}

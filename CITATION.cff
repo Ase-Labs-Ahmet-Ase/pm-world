@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use these data or this code, please cite it as below."
-title: "PM World – open model calculation for 193 economies (kernel 1.9.7, stage 3)"
-version: "1.9.7-stufe3"
-date-released: "2026-12-01"
+title: "PM World – open model calculation for 193 economies (1.9.8 correction edition)"
+version: "1.9.8-korrektur"
+date-released: "2026-12-03"
 authors:
   - given-names: "Ahmet"
     family-names: "Ase"

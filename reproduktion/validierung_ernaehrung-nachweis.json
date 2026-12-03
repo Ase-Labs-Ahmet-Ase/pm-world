@@ -1,0 +1,11 @@
+{
+  "quelle": "PM_World_1-9-7/Rechnung/Vorausrechnung_geeicht_2026-11-22/quellen/armut/prevalence-of-undernourishment.csv",
+  "quellarchiv_sha256": "92c20fd3e69e1718474276ada60eec72eb5f848f6baf92e71acf8f0e69557657",
+  "grenze": "Vergleich verschiedener Messkonstrukte im gleichen beobachteten Länderkreis mit derselben Modellbevölkerung. Keine amtlichen FAO-Weltgesamtsummen; keine Gleichsetzung von Kaufkraft und beobachteter Unterernährung.",
+  "eichjahre": [
+    2006,
+    2007,
+    2008
+  ],
+  "faolaender_bis": 2023
+}

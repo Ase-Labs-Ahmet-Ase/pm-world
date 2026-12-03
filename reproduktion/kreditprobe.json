@@ -1,0 +1,26 @@
+{
+  "fassung": "1.9.8-korrektur",
+  "datum": "2026-12-03",
+  "zeilen": 465,
+  "beschreibung": "Illustrativer Entzug neuer Bankkredite ab Reformbeginn mit dem vorhandenen Schalter bank_neu_gesperrt. Bestehende Kredite und die übrige Modellmechanik bleiben bestehen.",
+  "grenzen": "Dies ist keine finanzierte Umsetzung einer neuen Bankordnung und beziffert nicht deren Wirkung. Eine andere Kreditquelle oder Ersatzfinanzierung wird nicht eingeführt.",
+  "nachrechnen": "proben/kreditprobe.py --paket ENT_PACKTER_KERN --ausgabe AUSGABE; für die Rückschau zusätzlich --historisch. Anschließend Summen je Jahr aus output/2, h_cons/2 und public_unfunded/2 bilden; Ernährungszahl ist sum(s08_quote * pop).",
+  "hauptlauf_welt_sha256": "b79b2c3989b82651624d724184612f3855425aa6cbd261705149c935e81a3c63",
+  "csv_sha256": "239272cf718fb38e593a35ca1e8d83e0274da94e089f93de36f0e355c196b1eb",
+  "quellen": [
+    {
+      "lauf": "H_PLUS_UMBAU_NAHRUNG_Q500_Z05STOP_REGEL",
+      "raw_sha256": "12a456ea7ade5ce9ad1cb80050b411af21cb46761762f9526a2ebffd193f4a8f",
+      "maximaler_kassenrest": 5.820766091346741e-11,
+      "s08_modus": "wiederanlauf",
+      "bank_neu_gesperrt": true
+    },
+    {
+      "lauf": "PLUS_UMBAU_NAHRUNG_Q500_Z05STOP_REGEL",
+      "raw_sha256": "fc3e983885939230011d76f19453728b3c64f52882d372f79450d4d6755da633",
+      "maximaler_kassenrest": 4.656612873077393e-10,
+      "s08_modus": "wiederanlauf",
+      "bank_neu_gesperrt": true
+    }
+  ]
+}

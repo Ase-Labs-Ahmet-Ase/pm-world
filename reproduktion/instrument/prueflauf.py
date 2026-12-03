@@ -2,13 +2,26 @@ import sys, os, gzip, json, shutil, tempfile, argparse
 from pathlib import Path
 from regel import FIELDS, HASH, patch
 from importlib.util import spec_from_file_location, module_from_spec
-HERE=Path(__file__).resolve().parent
+INSTRUMENT=Path(__file__).resolve().parent
+HERE=INSTRUMENT
 def module(name,path):
     spec=spec_from_file_location(name,path); m=module_from_spec(spec); spec.loader.exec_module(m); return m
 def source(name,project_path):
     bundled=HERE/'hilfen'/name
     return bundled if bundled.is_file() else HERE.parent/project_path
 helper=module('historienplan',source('historienplan.py','Zukunft_Deckung_2911/neurechnung.py'))
+def require(condition, reason='Prüfbedingung verletzt'):
+    if not condition: raise ValueError(reason)
+
+def verify_kernel(root):
+    manifest=json.loads((INSTRUMENT/'kern_dateien_sha256.json').read_bytes())
+    for name, expected in manifest['dateien'].items():
+        path=root/name
+        require(path.resolve().is_relative_to(root.resolve()), ('Unsicherer Kernpfad', name))
+        require(path.is_file() and helper.digest(path)==expected, ('Abweichende Kerndatei', name))
+    for path, expected in helper.HASHES.items():
+        require(helper.digest(root/path)==expected, ('Abweichende Referenz', str(path)))
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--paket',type=Path,required=True)
@@ -17,21 +30,24 @@ def main():
     parser.add_argument('namen',nargs='+')
     parser.add_argument('--je',type=int,required=True,help='Schutzschwelle: eine Person je dieser Bevölkerungszahl.')
     parser.add_argument('--gleich-frei',action='store_true',help='Gleichheit gibt frei; sonst löst Gleichheit die Sperre aus.')
+    import s08_steuerung
+    parser.add_argument('--s08-modus',choices=s08_steuerung.MODES,default='wiederanlauf',help='Geltend: gestufter Wiederanlauf nur der Bürgertopf-Dienste um0,25/Jahr; basis = früherer harter Diensteschalter. Keine25%-Auszahlungsgrenze.')
     args=parser.parse_args()
+    s08_steuerung.MODE=args.s08_modus
     if args.je<1:parser.error('Der Nenner muss positiv sein.')
     if any(f'_Q{args.je}_' not in name for name in args.namen):parser.error('Jede Laufkennung muss den tatsächlichen Nenner enthalten.')
     if any('_NAHRUNG_' not in name for name in args.namen):parser.error('Dieser Ordner rechnet nur die Ernährungsschwelle; die Kennung muss _NAHRUNG_ enthalten.')
     if os.getenv('ASE_RENTENSTART_REGELN'):raise ValueError('Zusätzliche Rentenquelle aktiv')
-    root=args.paket.resolve(); sys.path.insert(0,str(root))
+    root=args.paket.resolve(); verify_kernel(root); sys.path.insert(0,str(root))
     import rechnen_197 as launcher, werkbank as bench, numpy as np
     try:
         import psutil
         if os.name=='nt': psutil.Process().nice(psutil.BELOW_NORMAL_PRIORITY_CLASS)
     except ImportError:
         pass
-    for path,h in helper.HASHES.items():assert helper.digest(root/path)==h,path
+    # Alle unveränderlichen Paketdateien wurden bereits vor dem ersten Import geprüft.
     grundbedarf=json.loads((root/helper.KERNEL/'daten'/'grundbedarf_land.json').read_text(encoding='utf8'))
-    assert len(grundbedarf['sigma_land'])==len(grundbedarf['voraus']['mu'])==len(grundbedarf['rueck']['mu'])==193
+    require(len(grundbedarf['sigma_land']) == len(grundbedarf['voraus']['mu']) == len(grundbedarf['rueck']['mu']) == 193, 'Prüfbedingung in Zeile 47')
     official=root/helper.KERNEL/'laeufe'; stock=bench.atomar
     with tempfile.TemporaryDirectory(dir=HERE) as temp:
         temp=Path(temp)
@@ -41,6 +57,7 @@ def main():
         model=temp/'modell_3p.py'; model.write_text(patch(frueh.patched(origin)),encoding='utf8')
         extra='s08_umbau_ruht s08_umbau_bestellt s08_umbau_geliefert s08_umbau_bezahlt s08_stadt_anfang s08_stadt_neu s08_stadt_ab s08_stadt_ende s08_stadt_bestellt s08_stadt_bezahlt s08_stadt_rot_ist s08_schwellen_nenner s08_gleich_frei s08_waren_brutto s08_erstattung s08_staat s08_grund_brutto s08_gemeinde s08_waren_satz s08_grund_satz s08_quote s08_vor_hilfe s08_vorjahr s08_frei s08_gruppen s08_linie s08_quote_breit s08_vor_hilfe_breit s08_gruppen_breit s08_linie_ernaehrung s08_streuung'.split()+frueh.EXTRA+'altvertrag_vorgemerkte_rate old_contract_end s3_staat_nachher s3_rente_nachher b_polster_ziel defense defense_due civil conversion old_contract old_military_rights defense_repay old_contract_due civil_capacity frei_militaer umst_inland rententopf_zahlt rententopf_rente'.split()
         extra+='altvertrag_anfang altvertrag_zugang altvertrag_bestellung altvertrag_lieferung_real'.split()
+        extra+='s08_service_faktor s08_gate_signal s08_reichweite'.split()
         extra+='b04_vorlauf_v b04_ist_v rente_ohne_b04 staat_ohne_b04 b04_vorlauf b04_ist b04_vorlauf_b b04_vorlauf_g b04_vorlauf_ziel b04_ist_b b04_ist_g b04_ist_ziel b04_quote s3_buerger_erstverteilung'.split()
         extra+='s3_zweck_lohn s3_zweck_zivil s3_zweck_national s3_zweck_infrastruktur s3_zweck_umbau s3_zweck_altlieferung s3_zweck_militaer s3_zweck_auftraege s3_zweck_saldo s3_zweck_kontrollrest'.split()
         extra+=['s3_'+kind+'_'+channel for kind in ('eigenbudget','zusatzauftrag','rechnung') for channel in ('zivil','national','infrastruktur','umbau')]
@@ -126,14 +143,14 @@ def main():
             if last_token not in anteile:raise ValueError(('Unerwartete Erfassungskennung',last_token))
             q=anteile[last_token]
             bench.Economy=late_class if late else early_class
-            data=bench.lauf(name,**plan,s08_nenner=args.je,s08_gleich_frei=args.gleich_frei,s08_start_frei="STARTFREI" in name,s08_mass='ernaehrung',s08_mu=list(grundbedarf['rueck' if hist else 'voraus']['mu']),s08_sigma=list(grundbedarf['sigma_land']),gemeinsame_3p=rule,keine_sonderzufuehrung=neutral,kontroll_wiederholung=not zivil,ohne_militaer=zivil,altlieferung_ruht=strict,umbau_aus_3p='UMBAU' in name,**{('zw_anteil' if late else 'hist_q'):q})
+            data=bench.lauf(name,**plan,s08_nenner=args.je,s08_variante=args.s08_modus,s08_reichweite=1.0,s08_gleich_frei=args.gleich_frei,s08_start_frei="STARTFREI" in name,s08_mass='ernaehrung',s08_mu=list(grundbedarf['rueck' if hist else 'voraus']['mu']),s08_sigma=list(grundbedarf['sigma_land']),gemeinsame_3p=rule,keine_sonderzufuehrung=neutral,kontroll_wiederholung=not zivil,ohne_militaer=zivil,altlieferung_ruht=strict,umbau_aus_3p='UMBAU' in name,**{('zw_anteil' if late else 'hist_q'):q})
             ist=data['einstellungen'].get('hist_q')
             if ist is None:raise ValueError('Der tatsächliche Laufparameter hist_q fehlt.')
-            assert float(ist)==q,(name,ist,q)
+            require(float(ist) == q, (name, ist, q))
             sichtbar=sum(sum(werte) for werte in data['werte']['zus_lohn'].values())
-            assert (sichtbar>0)==(q>0),(name,q,sichtbar)
-            assert len(set(data['codes']))==193
-            assert max(map(abs,data['pruefung'].values()))<1.e-6,data['pruefung']
+            require((sichtbar > 0) == (q > 0), (name, q, sichtbar))
+            require(len(set(data['codes'])) == 193, 'Prüfbedingung in Zeile 148')
+            require(max(map(abs, data['pruefung'].values())) < 1e-06, data['pruefung'])
             v=data['werte']; years=list(v['output'])
             rows=[]
             original=None
@@ -146,40 +163,64 @@ def main():
                 if field not in v: continue
                 if not rule and not strict:
                     for yr in years:
-                        assert table[yr]==v[field][yr],(field,yr)
+                        require(table[yr] == v[field][yr], (field, yr))
                 checked+=1
             for yr in years:
                 def x(key):return np.asarray(v['s3_'+key][yr])
                 e=x('basis')+x('basis_spaet1')+x('basis_spaet2');r=x('rente_luecke');s=x('staat_luecke')
                 qr=x('rente_ein');qs=x('staat_ein');q=qr+qs
-                assert np.max(np.abs(x('basisfehler')))<1e-7
+                require(np.max(np.abs(x('basisfehler'))) < 1e-07, 'Prüfbedingung in Zeile 168')
                 if rule:
-                    assert np.allclose(q,0 if neutral else np.minimum(.03*e,r+s),rtol=1e-11,atol=1e-9)
-                    assert np.allclose(qr*(r+s),q*r,rtol=1e-10,atol=1e-7)
-                    assert np.all(q<=.03*e+1e-9)
-                if zivil: assert max(map(abs,v['defense'][yr]))==0,yr
-                if strict: assert max(map(abs,v['old_contract'][yr]))==max(map(abs,v['old_contract_due'][yr]))==0,yr
+                    require(np.allclose(q, 0 if neutral else np.minimum(0.03 * e, r + s), rtol=1e-11, atol=1e-09), 'Prüfbedingung in Zeile 170')
+                    require(np.allclose(qr * (r + s), q * r, rtol=1e-10, atol=1e-07), 'Prüfbedingung in Zeile 171')
+                    require(np.all(q <= 0.03 * e + 1e-09), 'Prüfbedingung in Zeile 172')
+                if zivil: require(max(map(abs, v['defense'][yr])) == 0, yr)
+                if strict: require(max(map(abs, v['old_contract'][yr])) == max(map(abs, v['old_contract_due'][yr])) == 0, yr)
                 if strict:
                     for k in ('old_military_rights','s3_zweck_altlieferung','s3_zweck_militaer','s3_zweck_saldo','s3_zweck_kontrollrest'):
-                        assert max(map(abs,v[k][yr]))<1e-7,(k,yr)
+                        require(max(map(abs, v[k][yr])) < 1e-07, (k, yr))
                 checks=('ist','vorlauf') if rule else ('ist',)
                 for case in checks:
                     prefix='b04_'+case
                     actual=np.asarray(v[prefix][yr]); b=np.asarray(v[prefix+'_b'][yr]);g=np.asarray(v[prefix+'_g'][yr])
                     goal=np.asarray(v[prefix+'_ziel'][yr]);rate=np.asarray(v['b04_quote'][yr]);verf=np.asarray(v[prefix+'_v'][yr])   # Korrektur 01.12.2026: bemessen an b, bezahlt höchstens aus dem Verfügbaren
-                    assert np.allclose(actual,np.minimum(np.maximum(0,verf),np.maximum(0,np.minimum(np.maximum(0,goal-g),rate*b))),rtol=1e-11,atol=1e-8)
+                    require(np.allclose(actual, np.minimum(np.maximum(0, verf), np.maximum(0, np.minimum(np.maximum(0, goal - g), rate * b))), rtol=1e-11, atol=1e-08), 'Prüfbedingung in Zeile 183')
+                # Der Wiederanlauf ändert nur den zusätzlichen Dienstetransfer; die Schutzsperre bleibt bestehen.
+                if 's08_service_faktor' in v:
+                    sf=np.asarray(v['s08_service_faktor'][yr],dtype=float);gate=np.asarray(v['s08_frei'][yr],dtype=bool)
+                    require(np.all(np.isfinite(sf)) and np.all((sf>=0)&(sf<=1)), ('Dienstefaktor',name,yr))
+                    require(np.all(sf[~gate]==0), ('Dienstefaktor trotz Schutzpause',name,yr))
+                    modus=data['einstellungen'].get('s08_variante',args.s08_modus)
+                    if modus=='wiederanlauf':
+                        prev=str(int(yr)-1)
+                        old=np.asarray(v['s08_service_faktor'][prev]) if prev in v['s08_service_faktor'] else np.zeros_like(sf)
+                        require(np.allclose(sf,np.where(gate,np.minimum(1.,old+.25),0),rtol=0,atol=1e-14),('Dienstewiederanlauf',name,yr))
                 # Stufe 2: die drei Punkte werden immer erhoben; der Stadtanteil (st2_3p_stadt) füllt höchstens bis 3 % auf
                 stadt3=np.asarray(v['st2_3p_stadt'][yr]) if 'st2_3p_stadt' in v else np.zeros_like(q)
-                assert np.allclose(v['s3_buerger_erstverteilung'][yr],.75*e-q-stadt3)
-                assert np.all(q+stadt3<=.03*e+1e-9)
+                require(np.allclose(v['s3_buerger_erstverteilung'][yr], 0.75 * e - q - stadt3), 'Prüfbedingung in Zeile 186')
+                require(np.all(q + stadt3 <= 0.03 * e + 1e-09), 'Prüfbedingung in Zeile 187')
+                if data['einstellungen'].get('stufe2',{}).get('dauer_3p',0) and rule and not neutral:
+                    require(np.allclose(q+stadt3,.03*e,rtol=1e-10,atol=1e-8), ('Drei Punkte unvollständig',name,yr))
+                if 'st3_inj_land' in v:
+                    def city(k): return np.asarray(v[k][yr],dtype=float)
+                    require(np.allclose(city('st3_inv'),city('st3_bezahlt')+city('st3_rueck'),rtol=1e-10,atol=1e-8), ('Stadtanlage Quellenbilanz',name,yr))
+                    require(np.allclose(city('st3_inj_land'),city('st3_anlagen_bezahlt')+city('st3_rueck_land'),rtol=1e-10,atol=1e-8), ('Stadtanlage Zielbilanz',name,yr))
+                    require(np.all(city('st3_anlagen_bezahlt')<=city('st3_anlagen_gesamt')+1e-8), ('Stadtanlage über Lieferung',name,yr))
+                    require(np.allclose(city('st3_inv').sum(),city('st3_inj_land').sum(),rtol=1e-10,atol=1e-8), ('Stadtanlage Weltzufluss',name,yr))
+                if 'st2_vorrat_anfang' in v:
+                    def city2(k): return np.asarray(v[k][yr],dtype=float)
+                    rest=city2('st2_vorrat_anfang')+city2('st2_vorrat_neu')-city2('st2_vorrat_infrastruktur')-city2('st2_vorrat_wohnen')-city2('st2_3p_rueck')-city2('st2_vorrat_anpassung')
+                    require(np.allclose(city2('st2_vorrat'),rest,rtol=1e-10,atol=1e-8), ('Stadtzweckvorrat',name,yr))
                 if late and int(yr)<2034:
-                    assert not any(any(v[k][yr]) for k in spaet.EXTRA)
+                    require(not any((any(v[k][yr]) for k in spaet.EXTRA)), 'Prüfbedingung in Zeile 189')
                 rows.append(dict(jahr=int(yr),gemeinsam=int(((r>1e-8)&(s>1e-8)).sum()),**{k:float(x(k).sum()/2) for k in FIELDS},
                         output=float(np.sum(v['output'][yr])),output_referenz=float(np.sum(original['werte']['output'][yr])) if original else None))
             label=name+(str(args.bis) if args.bis else '')
             stock(HERE/(label+'.json.gz'),lambda path: save(path,data))
-            (HERE/(label+'_pruefung.json')).write_text(json.dumps(dict(gepruefte_originalfelder=checked if not rule and not strict else 0,pruefung=data['pruefung'],jahre=rows),indent=2),encoding='utf8')
+            (HERE/(label+'_pruefung.json')).write_text(json.dumps(dict(inhalt_sha256=__import__('hashlib').sha256(json.dumps(data,separators=(',',':'),allow_nan=False).encode('utf8')).hexdigest(),gepruefte_originalfelder=checked if not rule and not strict else 0,pruefung=data['pruefung'],jahre=rows),indent=2),encoding='utf8')
             print('FERTIG',label,rows[-1],flush=True)
 def save(path,data):
-    with gzip.open(path,'wt',encoding='utf8',compresslevel=1) as f:json.dump(data,f,separators=(',',':'),allow_nan=False)
+    raw=json.dumps(data,separators=(',',':'),allow_nan=False).encode('utf8')
+    with open(path,'wb') as stream:
+        with gzip.GzipFile(filename='',mode='wb',fileobj=stream,compresslevel=1,mtime=0) as f:f.write(raw)
 if __name__=='__main__':main()

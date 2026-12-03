@@ -15,7 +15,7 @@ def patch(source):
                     if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store)} - {'self','s','sink','saved'})
     def edit(a,b,count=1):
         nonlocal source
-        assert source.count(a)==count,(a,source.count(a))
+        if source.count(a)!=count:raise ValueError(("Regel-B2: Stelle nicht eindeutig",a,source.count(a),count))
         source=source.replace(a,b)
     def before(a,block):
         ind=' '*(len(a)-len(a.lstrip()))
@@ -71,7 +71,7 @@ def patch(source):
     edit('citizen_new=citizen_new-rt_zufluss','citizen_new=citizen_new-rt_zufluss-_ss')
     edit("b_to_g=pay(B,np.minimum(np.maximum(0,GDP*.045*price-G),s['help_rate']*B))",
          # Korrektur 01.12.2026 (B-04 „die bisherige allgemeine Hilfe bleibt wirksam“): Die allgemeine Hilfe wird am Bürgertopf
-         # VOR dem Abzug der drei Punkte bemessen (_sr+_ss sind die bis hierhin abgezogenen drei Punkte; in Probestufen null).
+         # VOR dem Abzug der drei Punkte bemessen. Stufe 2 ergänzt anschließend den ebenfalls abgezogenen kumulierten Stadtanteil.
          "_b04B=B+_sr+_ss; _b04V=B.copy(); _b04G=G.copy(); _b04Z=GDP*.045*price; b_to_g=np.zeros(n) if _stage=='ohne' else pay(B,np.minimum(np.maximum(0,_b04Z-G),s['help_rate']*_b04B)); _b04=b_to_g.copy()",2)
     key='_ls=_lh.sum(1);B+=_ls;_sp=sofort_binden(B,br,_ls,legal*p[\'reserve_rate\']);br_in+=_sp;br_due+=_sp;citizen_new+=_ls'
     lines=source.splitlines(True); seen=0
@@ -84,7 +84,8 @@ if _rule and not _probe:
     B-=_r+_g; _s3_escrow+=_g; rententopf+=_r; rt_zufluss+=_r; _ls=_ls-_r-_g
 _sp=sofort_binden(B,br,_ls,legal*p['reserve_rate']);br_in+=_sp;br_due+=_sp;citizen_new+=_ls
 """,ind)
-    assert seen==2;source=''.join(lines)
+    if seen!=2:raise ValueError(('Regel-B2: erwartete zwei späte Lohnzuflüsse',seen))
+    source=''.join(lines)
     for j,(quote,need) in enumerate((('_qz','_nw'),('_q2','_n2w'))):
         old=f'_x=pay(G,{quote}*{need});nat_salary='
         new=f'_x=pay(G,{quote}*{need});_s3_lohn_rest[{j}]=np.maximum(0.,{need}-_x);_s3_lohn_saldo[{j}]=_s3_escrow;_zz=np.minimum(_s3_escrow,_s3_lohn_rest[{j}]);_s3_lohn_geflossen[{j}]=_zz;_s3_escrow-=_zz;_s3_lohn+=_zz;_x=_x+_zz;nat_salary='
@@ -105,7 +106,7 @@ _sp=sofort_binden(B,br,_ls,legal*p['reserve_rate']);br_in+=_sp;br_due+=_sp;citiz
     before('                G -= government_market','''
         _s3_paid=np.minimum(_s3_order,np.maximum(0.,paid-_money0))
         _s3_paid_sum=_s3_paid.sum(1)
-        assert np.all(_s3_paid_sum<=_s3_escrow+1e-8)
+        if not np.all(_s3_paid_sum<=_s3_escrow+1e-8):raise ArithmeticError("Ungedeckte Drei-Punkte-Zweckzahlung")
         _s3_escrow=np.maximum(0.,_s3_escrow-_s3_paid_sum)
         G+=_s3_paid_sum
     ''')

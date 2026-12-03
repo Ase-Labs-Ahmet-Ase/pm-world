@@ -1,0 +1,457 @@
+{
+  "language": "en",
+  "source": "felder.json",
+  "source_sha256": "215283191d6158821f89396b91fa8ee3553599fceb6341958b786d1aede2a016",
+  "format": "UTF-8 CSV, comma separator, decimal point. Blank = unavailable or inapplicable; zero = recorded zero.",
+  "price_basis": "Real quantities refer to their model opening valuation. Monetary flows and stocks use the stated model year’s prices unless explicitly marked real. WE is the shared model currency.",
+  "fields": {
+    "dreipunkte_bemessungsgrundlage_mrd_we": {
+      "definition": "Regular personal assessment base to which the permanent three-point allocation applies.",
+      "unit": "billion WE"
+    },
+    "lauf": {
+      "definition": "Unique identifier of the stored model path.",
+      "unit": "identifier or category"
+    },
+    "rolle": {
+      "definition": "OHNE: without PM; PM0: ordinary reporting; PM50: half of the remaining accessible hidden income is additionally reported.",
+      "unit": "identifier or category"
+    },
+    "zeitraum": {
+      "definition": "historisch: retrospective 2006–2024; zukunft: projection 2027–2100. The periods have separate model starts.",
+      "unit": "identifier or category"
+    },
+    "vergleich_ohne": {
+      "definition": "Identifier of the no-PM comparison path for the same period.",
+      "unit": "identifier or category"
+    },
+    "jahr": {
+      "definition": "Year of the model closing accounts.",
+      "unit": "year"
+    },
+    "land": {
+      "definition": "ISO3 country code in the constant model panel.",
+      "unit": "identifier or category"
+    },
+    "laenderzahl": {
+      "definition": "Number of model countries included.",
+      "unit": "countries"
+    },
+    "nennerjahr": {
+      "definition": "Opening year of the no-PM comparison path.",
+      "unit": "year"
+    },
+    "nenner_reale_erzeugung_ohne_mrd_we": {
+      "definition": "Real output of the no-PM comparison path in its opening year; denominator of the output index.",
+      "unit": "billion WE"
+    },
+    "output_index_ohne_start_100": {
+      "definition": "100 × current real output / opening real output without PM. A country uses its own opening output.",
+      "unit": "index, opening no-PM output = 100"
+    },
+    "bevoelkerung_mio": {
+      "definition": "Model population.",
+      "unit": "million people"
+    },
+    "reale_marktkaeufe_we_pro_person": {
+      "definition": "Real household purchases per person; the world value divides total purchases by total population.",
+      "unit": "WE per person"
+    },
+    "unter_kalibrierter_kaufkraftgrenze_zielhilfe_mio": {
+      "definition": "Estimated people below the calibrated food-affordability threshold after targeted aid. S-08 uses the unrounded country share in the previous year. This is not a count of meals.",
+      "unit": "million people"
+    },
+    "personen_unter_oertlicher_sicherungslinie_mio": {
+      "definition": "Estimated people below the separate local basket-and-housing line after targeted aid. Blank for OHNE.",
+      "unit": "million people"
+    },
+    "personen_vor_gezielter_hilfe_unter_oertlicher_linie_mio": {
+      "definition": "Estimated people below the local basket-and-housing line before targeted aid. Blank for OHNE.",
+      "unit": "million people"
+    },
+    "unter_oertlicher_linie_je_1000": {
+      "definition": "1,000 × people below the local basket-and-housing line / population; a descriptive comparison measure.",
+      "unit": "per 1,000 people"
+    },
+    "s08_gesperrte_traeger": {
+      "definition": "Number of national units blocked under S-08. A previous-year share at or above 0.002 blocks; below it permits the applicable measures. The main opening year is precautionarily blocked.",
+      "unit": "countries"
+    },
+    "s08_vorjahr_verfuegbare_traeger": {
+      "definition": "Number of countries with an available previous-year S-08 measurement.",
+      "unit": "countries"
+    },
+    "fehlbetrag_dreimonatsziel_vorjahresende_mrd_we": {
+      "definition": "Sum of positive shortfalls between the new three-month reserve target and the previous closing reserve; unavailable in the first year.",
+      "unit": "billion WE"
+    },
+    "laender_unter_dreimonatsziel_am_jahresbeginn": {
+      "definition": "Countries below the new three-month reserve target at the year opening.",
+      "unit": "countries"
+    },
+    "gemeinsame_ansprueche_3p": {
+      "definition": "Countries with positive pension and national-government needs simultaneously before the joint allocation.",
+      "unit": "countries"
+    },
+    "staat_3p_netto_mrd_we": {
+      "definition": "National three-point allocation less unused refunds after actual delivery.",
+      "unit": "billion WE"
+    },
+    "rente_3p_netto_mrd_we": {
+      "definition": "Pension three-point allocation less refunds.",
+      "unit": "billion WE"
+    },
+    "reale_erzeugung_mrd_we": {
+      "definition": "Real final output used to construct the output index.",
+      "unit": "billion WE"
+    },
+    "reale_marktkaeufe_mrd_we": {
+      "definition": "Real household market purchases excluding housing investment.",
+      "unit": "billion WE"
+    },
+    "oeffentliche_planaufgaben_soll_mrd_we": {
+      "definition": "Public spending planned by national and municipal units for the year.",
+      "unit": "billion WE"
+    },
+    "oeffentliche_planaufgaben_bezahlt_mrd_we": {
+      "definition": "Public plan obligations paid in the same year.",
+      "unit": "billion WE"
+    },
+    "oeffentliche_planaufgaben_offen_mrd_we": {
+      "definition": "Sum of positive country shortfalls between planned and paid public obligations; surpluses elsewhere do not offset it automatically.",
+      "unit": "billion WE"
+    },
+    "rentenauszahlung_offen_mrd_we": {
+      "definition": "Accumulated pension arrears remaining after payment; a stock carried from the start of the period, not the current annual pension payment.",
+      "unit": "billion WE"
+    },
+    "rente_bezahlt_mrd_we": {
+      "definition": "Regular pension actually paid in the year; an annual flow.",
+      "unit": "billion WE"
+    },
+    "staatseinnahmen_gebucht_mrd_we": {
+      "definition": "National tax revenue booked; other transfers are recorded separately.",
+      "unit": "billion WE"
+    },
+    "gemeindeeinnahmen_gebucht_mrd_we": {
+      "definition": "Municipal revenue booked from the tax distribution.",
+      "unit": "billion WE"
+    },
+    "sozialhilfe_offen_mrd_we": {
+      "definition": "Unfunded social assistance in the current budget year.",
+      "unit": "billion WE"
+    },
+    "sozialhilfe_bezahlt_mrd_we": {
+      "definition": "Social assistance actually paid in the year.",
+      "unit": "billion WE"
+    },
+    "steuereinnahmen_insgesamt_mrd_we": {
+      "definition": "Total tax receipts booked before distribution across public levels, at current-year prices.",
+      "unit": "billion WE"
+    },
+    "buerger_grundauszahlung_mrd_we": {
+      "definition": "Basic payment made by the citizens’ fund in the year.",
+      "unit": "billion WE"
+    },
+    "persoenliche_buergerabgabe_mrd_we": {
+      "definition": "Personal contribution to the citizens’ fund including its share of income-cap receipts.",
+      "unit": "billion WE"
+    },
+    "obergrenzenzufluss_buerger_mrd_we": {
+      "definition": "Citizens’ fund share of personal income-cap receipts, shown separately.",
+      "unit": "billion WE"
+    },
+    "gewinnabgabe_mrd_we": {
+      "definition": "Profit contribution actually booked in the year.",
+      "unit": "billion WE"
+    },
+    "zusaetzliche_lohnbasis_mrd_we": {
+      "definition": "Previously hidden gross wage base recorded under the additional-reporting assumption, before contributions.",
+      "unit": "billion WE"
+    },
+    "zusaetzliche_gewinnbasis_mrd_we": {
+      "definition": "Previously unreported company-profit base recorded under the additional-reporting assumption.",
+      "unit": "billion WE"
+    },
+    "zusaetzliche_versicherergewinnbasis_mrd_we": {
+      "definition": "Additional insurer-profit base recorded under the additional-reporting assumption.",
+      "unit": "billion WE"
+    },
+    "buergerreserve_jahresbeginn_mrd_we": {
+      "definition": "Citizens’ reserve at the opening of the year; stock.",
+      "unit": "billion WE"
+    },
+    "buergerreserve_jahresende_mrd_we": {
+      "definition": "Citizens’ reserve at the closing of the year; stock.",
+      "unit": "billion WE"
+    },
+    "buergerreserve_ziel_mrd_we": {
+      "definition": "Three-month target for the citizens’ reserve; target stock.",
+      "unit": "billion WE"
+    },
+    "allgemeine_staatshilfe_endbuchung_mrd_we": {
+      "definition": "General national-government assistance actually paid by the citizens’ fund.",
+      "unit": "billion WE"
+    },
+    "allgemeine_staatshilfe_vorlauf_mrd_we": {
+      "definition": "General assistance in the control stage with B-04 and without the joint additional points.",
+      "unit": "billion WE"
+    },
+    "nationaler_finanzbedarf_vor_3p_mrd_we": {
+      "definition": "Verified national funding gap after general assistance and before the additional points.",
+      "unit": "billion WE"
+    },
+    "nationaler_finanzbedarf_nach_3p_mrd_we": {
+      "definition": "National funding gap remaining after the separate year-end settlement.",
+      "unit": "billion WE"
+    },
+    "renten_finanzbedarf_vor_3p_mrd_we": {
+      "definition": "Pension funding gap after general assistance and before the additional points.",
+      "unit": "billion WE"
+    },
+    "renten_finanzbedarf_nach_3p_mrd_we": {
+      "definition": "Pension funding requirement remaining after settlement.",
+      "unit": "billion WE"
+    },
+    "staat_3p_brutto_mrd_we": {
+      "definition": "Gross allocation to the national earmarked account.",
+      "unit": "billion WE"
+    },
+    "staat_3p_rueckgabe_mrd_we": {
+      "definition": "Unused national earmarked funds returned to the citizens’ fund.",
+      "unit": "billion WE"
+    },
+    "rente_3p_brutto_mrd_we": {
+      "definition": "Gross proportional allocation to the pension earmarked account.",
+      "unit": "billion WE"
+    },
+    "rente_3p_rueckgabe_mrd_we": {
+      "definition": "Unused pension earmarked funds returned.",
+      "unit": "billion WE"
+    },
+    "zweckkasse_nachgezahlter_staatslohn_mrd_we": {
+      "definition": "Previously unfunded national wages additionally paid from earmarked funds.",
+      "unit": "billion WE"
+    },
+    "zweckkasse_zivile_leistungen_mrd_we": {
+      "definition": "Additional civil services actually paid from earmarked funds.",
+      "unit": "billion WE"
+    },
+    "zweckkasse_nationale_leistungen_mrd_we": {
+      "definition": "Additional national services delivered and paid from earmarked funds.",
+      "unit": "billion WE"
+    },
+    "zweckkasse_infrastruktur_mrd_we": {
+      "definition": "Additional domestic infrastructure delivered and paid from earmarked funds.",
+      "unit": "billion WE"
+    },
+    "zweckkasse_umstellung_mrd_we": {
+      "definition": "Additional civil conversion services actually paid.",
+      "unit": "billion WE"
+    },
+    "altliefervertraege_endbestand_mrd_we": {
+      "definition": "Unresolved former military supply claims carried for individual review; stock.",
+      "unit": "billion WE"
+    },
+    "militaer_neukauf_mrd_we": {
+      "definition": "Direct actual military procurement after reform entry.",
+      "unit": "billion WE"
+    },
+    "zivile_leistungen_mit_sozialen_zuschuessen_mrd_we": {
+      "definition": "Mixed civil-services budget including social subsidies.",
+      "unit": "billion WE"
+    },
+    "s08_waren_brutto_mrd_we": {
+      "definition": "Optional goods surcharge actually collected before refunds.",
+      "unit": "billion WE"
+    },
+    "s08_erstattung_mrd_we": {
+      "definition": "Actual refunds of the goods surcharge.",
+      "unit": "billion WE"
+    },
+    "s08_staat_mrd_we": {
+      "definition": "Net national goods-surcharge receipts after refunds.",
+      "unit": "billion WE"
+    },
+    "s08_grund_brutto_mrd_we": {
+      "definition": "Additional land contribution actually collected before onward transfer.",
+      "unit": "billion WE"
+    },
+    "s08_gemeinde_mrd_we": {
+      "definition": "Actual onward transfer of the additional land contribution to municipalities.",
+      "unit": "billion WE"
+    },
+    "s08_umbau_zurueckgestellt_mrd_we": {
+      "definition": "Optional civil conversion postponed under the protection rule; annual requirement at model prices.",
+      "unit": "billion WE"
+    },
+    "s08_umbau_bestellungen_mrd_we": {
+      "definition": "Actual national order budget for civil conversion.",
+      "unit": "billion WE"
+    },
+    "s08_umbau_lieferung_real_mrd_we": {
+      "definition": "Delivered civil-conversion output at constant model prices.",
+      "unit": "billion WE"
+    },
+    "s08_umbau_bezahlt_mrd_we": {
+      "definition": "Actual invoice payments for civil conversion.",
+      "unit": "billion WE"
+    },
+    "s08_stadt_vortrag_anfang_real_mrd_we": {
+      "definition": "Opening stock of postponed joint projects at constant model prices.",
+      "unit": "billion WE"
+    },
+    "s08_stadt_vortrag_zugang_real_mrd_we": {
+      "definition": "Newly postponed annual joint-project delivery at constant model prices.",
+      "unit": "billion WE"
+    },
+    "s08_stadt_vortrag_abgang_real_mrd_we": {
+      "definition": "Previously postponed project delivery completed in the year at constant model prices.",
+      "unit": "billion WE"
+    },
+    "s08_stadt_vortrag_ende_real_mrd_we": {
+      "definition": "Closing stock of postponed joint projects at constant model prices.",
+      "unit": "billion WE"
+    },
+    "s08_stadt_bestellungen_mrd_we": {
+      "definition": "Actual order budget for joint city projects in the recipient country.",
+      "unit": "billion WE"
+    },
+    "s08_stadt_bezahlt_mrd_we": {
+      "definition": "Actual payments for joint city projects in the recipient country.",
+      "unit": "billion WE"
+    },
+    "stadt_3p_brutto_mrd_we": {
+      "definition": "Gross annual three-point contribution to the municipal account.",
+      "unit": "billion WE"
+    },
+    "buerger_erstverteilung_mrd_we": {
+      "definition": "Ordinary initial citizens’ allocation after all three-point recipients.",
+      "unit": "billion WE"
+    },
+    "stadt_infrastruktur_soll_mrd_we": {
+      "definition": "Planned municipal share of public investment.",
+      "unit": "billion WE"
+    },
+    "stadt_infrastruktur_bezahlt_mrd_we": {
+      "definition": "Municipal investment share actually paid after refunds for non-delivery.",
+      "unit": "billion WE"
+    },
+    "stadt_infrastruktur_offen_mrd_we": {
+      "definition": "Positive shortfall in the municipal investment share.",
+      "unit": "billion WE"
+    },
+    "stadt_gebuehren_mrd_we": {
+      "definition": "Fees actually paid by households to the city.",
+      "unit": "billion WE"
+    },
+    "stadt_ueberschuss_buergertopf_mrd_we": {
+      "definition": "Municipal surplus actually returned to the citizens’ fund.",
+      "unit": "billion WE"
+    },
+    "stadt_wohnungsbau_bezahlt_mrd_we": {
+      "definition": "Municipal housing construction actually paid after non-delivery refunds.",
+      "unit": "billion WE"
+    },
+    "stadt_wohnungen_bestand_mrd_we": {
+      "definition": "Municipal housing stock valued at closing-year prices; stock, not an annual flow.",
+      "unit": "billion WE"
+    },
+    "stadt_mieteinnahmen_mrd_we": {
+      "definition": "Model rent received by the city in the year.",
+      "unit": "billion WE"
+    },
+    "stadt_3p_rueckgabe_mrd_we": {
+      "definition": "Unused three-point funds returned after the housing target is reached.",
+      "unit": "billion WE"
+    },
+    "stadt_zweckvorrat_anfang_mrd_we": {
+      "definition": "Opening earmarked balance before any current-year three-point receipts; stock.",
+      "unit": "billion WE"
+    },
+    "stadt_zweckvorrat_neu_mrd_we": {
+      "definition": "All annual inflows to the municipal three-point earmarked balance.",
+      "unit": "billion WE"
+    },
+    "stadt_zweckvorrat_infrastruktur_mrd_we": {
+      "definition": "Earmarked funds actually used for priority infrastructure after refunds.",
+      "unit": "billion WE"
+    },
+    "stadt_zweckvorrat_wohnen_mrd_we": {
+      "definition": "Earmarked funds actually used for housing after infrastructure.",
+      "unit": "billion WE"
+    },
+    "stadt_zweckvorrat_anpassung_mrd_we": {
+      "definition": "Separate reduction of the earmarked balance to available liquidity; no additional cash flow.",
+      "unit": "billion WE"
+    },
+    "stadt_zweckvorrat_ende_mrd_we": {
+      "definition": "Closing earmarked balance; stock.",
+      "unit": "billion WE"
+    },
+    "stadtbetriebe_anlage_mrd_we": {
+      "definition": "Equity provided by owner cities in the year before refunds.",
+      "unit": "billion WE"
+    },
+    "stadtbetriebe_anlage_ausland_mrd_we": {
+      "definition": "Part of the planned municipal equity invested abroad.",
+      "unit": "billion WE"
+    },
+    "stadtbetriebe_bezahlt_mrd_we": {
+      "definition": "Owner-city equity actually used for plant purchases after refunds.",
+      "unit": "billion WE"
+    },
+    "stadtbetriebe_rueckgabe_mrd_we": {
+      "definition": "Unused equity refunded to the financing owner cities.",
+      "unit": "billion WE"
+    },
+    "stadtbetriebe_zufluss_ziel_mrd_we": {
+      "definition": "Equity supplied by all cities to firms in the recipient country before refunds.",
+      "unit": "billion WE"
+    },
+    "stadtbetriebe_rueckgabe_ziel_mrd_we": {
+      "definition": "Equity refunded by firms in the recipient country to owner cities.",
+      "unit": "billion WE"
+    },
+    "stadtbetriebe_anlagen_bezahlt_mrd_we": {
+      "definition": "Municipally funded share of plant purchases actually paid in the recipient country.",
+      "unit": "billion WE"
+    },
+    "betriebsanlagen_insgesamt_bezahlt_mrd_we": {
+      "definition": "All plant purchases actually paid in the recipient country, from all funding sources.",
+      "unit": "billion WE"
+    },
+    "stadtbetriebe_anlagenbudget_mrd_we": {
+      "definition": "Original authorised plant budget including municipal funding before the payment schedule.",
+      "unit": "billion WE"
+    },
+    "stadtbetriebe_neues_kapital_real_mrd_we": {
+      "definition": "New real municipal plant stock in the recipient country before depreciation, at constant model prices.",
+      "unit": "billion WE"
+    },
+    "stadtbetriebe_dividende_eigentum_mrd_we": {
+      "definition": "Dividends received by owner cities, including foreign shareholdings.",
+      "unit": "billion WE"
+    },
+    "stadtbetriebe_dividende_ziel_mrd_we": {
+      "definition": "Dividends paid by recipient-country firms to municipal owners.",
+      "unit": "billion WE"
+    },
+    "stadtbetriebe_kapital_eigentum_mrd_we": {
+      "definition": "Capital-share stock from the owner-city perspective at the recipient country’s current-year prices.",
+      "unit": "billion WE"
+    },
+    "stadtbetriebe_kapital_ziel_mrd_we": {
+      "definition": "Municipal capital stock in recipient-country firms at current-year prices.",
+      "unit": "billion WE"
+    },
+    "stadtbetriebe_freier_zuwachs_mrd_we": {
+      "definition": "Municipal cash increase available for investment before the investment share and capacity limits.",
+      "unit": "billion WE"
+    },
+    "stadtbetriebe_grenzsaldo_mrd_we": {
+      "definition": "Recipient-country net inflow from municipal equity, refunds and dividends; may be negative.",
+      "unit": "billion WE"
+    }
+  }
+}

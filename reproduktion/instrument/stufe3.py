@@ -28,7 +28,7 @@ Ablauf je Jahr:
 import numpy as np
 
 FELDER = ('st3_inv st3_inv_aussen st3_bezahlt st3_rueck st3_div st3_div_land st3_kapital st3_kapital_land st3_anteil '
-          'st3_frei st3_grenz').split()
+          'st3_frei st3_grenz st3_inj_land st3_rueck_land st3_anlagen_bezahlt st3_anlagen_gesamt st3_anlagen_budget st3_kapital_neu').split()
 
 
 def _ersetzer(quelle):
@@ -44,6 +44,7 @@ def _ersetzer(quelle):
 def vor(source):
     """Nach stufe2.vor(): nutzt dessen Zustände (_st2_*), Wohnungsbau und Kontenabgleich."""
     box, einmal = _ersetzer(source)
+    einmal('import numpy as np', 'import numpy as np\nfrom stadtanlagen import resttermine_stadt')
     # Zustände vor der Jahresschleife (Teil des Schnappschusses von regel_b2)
     einmal('        def liquid():', '''        _st3=s.get('stufe3') or {}
         _st3_an=float(bool(_st3)); _st3_q=float(_st3.get('anlage_quote',.5)); _st3_res=float(_st3.get('ruecklage',.5))
@@ -58,10 +59,12 @@ def vor(source):
         _st3_rf=np.zeros((n,3)); _st3_div=np.zeros(n); _st3_div_land=np.zeros((n,3)); _st3_inv=np.zeros(n)
         _st3_inv_aus=np.zeros(n); _st3_rueck_m=np.zeros(n); _st3_rueck_f=np.zeros(n); _st3_bez=np.zeros(n); _st3_frei=np.zeros(n)
         _st3_divm=np.zeros((n,n)); _st3_grenz=np.zeros(n)
+        _st3_paid=np.zeros((n,3)); _st3_cap_budget=np.zeros((n,3)); _st3_kapital_neu=np.zeros((n,3))
         def liquid():''')
     # Ausschüttung: Die Städte erhalten den Anteil ihres Kapitals an den Dividenden der Betriebe (wie EIG-02 auswärtige Eigentümer)
     einmal('            public_div,dividend_rank,dividend_h=stakes.distribute(dividenden_dom)\n', '''            _st3_et=_st3_E.sum(0)
-            _st3_div_land=dividenden_dom*np.clip(ratio(_st3_et,np.maximum(K,1e-12)),0.,_st3_max)
+            _st3_div_land=dividends*np.clip(ratio(_st3_et,np.maximum(K,1e-12)),0.,_st3_max)
+            if np.any(_st3_div_land>dividenden_dom+1e-8):raise ArithmeticError("Überzeichnete Dividendenansprüche der Stadt")
             dividenden_dom=dividenden_dom-_st3_div_land
             _st3_divm=(np.divide(_st3_E,_st3_et[None,:,:],out=np.zeros_like(_st3_E),where=_st3_et[None,:,:]>1e-12)*_st3_div_land[None,:,:]).sum(2)
             _st3_div=_st3_divm.sum(1)
@@ -75,7 +78,7 @@ def vor(source):
     einmal('            fixed_budget = np.minimum(np.maximum(0,F-input_budget),invest_demand)\n', '''            _st3_auf=np.zeros((n,n,3)); _st3_inj=np.zeros((n,3)); _st3_inv=np.zeros(n); _st3_inv_aus=np.zeros(n); _st3_frei=np.zeros(n)
             if _st3_an and phase>0:
                 _st3_fr=np.asarray(s08_freigabe,dtype=float)
-                _st3_frei=np.minimum(np.maximum(0.,M-_st3_mref),np.maximum(0.,M-local_target-bildung_gemeinde_ausgabe-_st3_res*local_target))
+                _st3_frei=np.minimum(np.maximum(0.,M-_st3_mref),np.maximum(0.,M-_st2_vorrat-local_target-bildung_gemeinde_ausgabe-_st3_res*local_target))
                 _st3_soll=_st3_q*_st3_frei*_st3_fr
                 _st3_ziel=(1-_st3_aus*_st3_hatp)[:,None]*np.eye(n)+(_st3_aus*_st3_hatp)[:,None]*_st3_P*_st3_fr[None,:]
                 _st3_wunsch=(_st3_soll[:,None]*_st3_ziel)[:,:,None]*_st3_sek[None,None,:]
@@ -90,11 +93,18 @@ def vor(source):
             _st3_mref=M.copy()
             F+=_st3_inj; invest_demand=invest_demand+_st3_inj   # Stufe 3: Eigenkapital der Stadt in die Anlagenbestellung der Betriebe
             fixed_budget = np.minimum(np.maximum(0,F-input_budget),invest_demand)
+            _st3_cap_budget=fixed_budget.copy(); _st3_paid=np.zeros_like(_st3_inj)
 ''')
+    einmal('market=resttermine(frueh,F,budgets,mixes,capacity,input_at_price*1.024,invest_demand,marktrunde,direct,exc_satz)',
+           'market,_st3_paid=resttermine_stadt(frueh,F,budgets,mixes,capacity,input_at_price*1.024,invest_demand,marktrunde,direct,exc_satz,_st3_inj)')
     # Nach dem Markt: nicht Geliefertes zurück an die Stadt
     einmal('            _st2_vorrat=np.maximum(0.,_st2_vorrat-_st2_bau_bezahlt)\n', '''            _st2_vorrat=np.maximum(0.,_st2_vorrat-_st2_bau_bezahlt)
-            _st3_qf=np.clip(np.divide(paid[:,P_FCAP],budgets[:,P_FCAP],out=np.ones_like(_st3_inj),where=budgets[:,P_FCAP]>1e-12),0.,1.)
-            _st3_rf=np.minimum(_st3_inj*(1-_st3_qf),np.maximum(F,0.))
+            if not termine:
+                _st3_qf=np.clip(np.divide(paid[:,P_FCAP],_st3_cap_budget,out=np.zeros_like(_st3_inj),where=_st3_cap_budget>1e-12),0.,1.)
+                _st3_paid=_st3_inj*_st3_qf
+            _st3_rf=np.maximum(0.,_st3_inj-_st3_paid)
+            if np.any(_st3_paid>paid[:,P_FCAP]+1e-8):raise ArithmeticError("Stadtanlage übersteigt bezahlte Anlagen")
+            if np.any(_st3_rf>F+1e-8):raise ArithmeticError("Rückgabe der städtischen Einlage nicht gedeckt")
             F-=_st3_rf
             _st3_w=np.divide(_st3_auf,_st3_inj[None,:,:],out=np.zeros_like(_st3_auf),where=_st3_inj[None,:,:]>1e-12)
             _st3_rueck_m=(_st3_w*_st3_rf[None,:,:]).sum((1,2)); M+=_st3_rueck_m; _st3_rueck_f=_st3_rf.sum(1)
@@ -103,7 +113,8 @@ def vor(source):
     # Kapital der Stadt: ihr Anteil an den gelieferten Anlagen der Betriebe
     einmal("            K = K*(1-p['depreciation'])+capex\n", """            K = K*(1-p['depreciation'])+capex
             _st3_pz=np.clip(np.divide(_st3_inj-_st3_rf,paid[:,P_FCAP],out=np.zeros_like(_st3_inj),where=paid[:,P_FCAP]>1e-12),0.,1.)
-            _st3_E=_st3_E*(1-p['depreciation'])+_st3_w*(capex*_st3_pz)[None,:,:]
+            _st3_kapital_neu=capex*_st3_pz
+            _st3_E=_st3_E*(1-p['depreciation'])+_st3_w*_st3_kapital_neu[None,:,:]
 """)
     # Ströme über die Grenze (Kettenhemd) wie die privaten Ströme nach EIG-02 im Verrechnungskonto und in der Geldprüfung je Land
     einmal('            if aufbau_aktiv:clearing_flow=clearing_flow+privat_grenz;national_money_error=national_money_error-privat_grenz\n', '''            if aufbau_aktiv:clearing_flow=clearing_flow+privat_grenz;national_money_error=national_money_error-privat_grenz
@@ -124,5 +135,6 @@ def vor(source):
     einmal('            measurements = dict(', '''            measurements = dict(st3_inv=_st3_inv,st3_inv_aussen=_st3_inv_aus,st3_bezahlt=_st3_bez,st3_rueck=_st3_rueck_m,
                 st3_div=_st3_div,st3_div_land=_st3_div_land.sum(1),st3_kapital=(_st3_E.sum(2)*price[None,:]).sum(1),
                 st3_kapital_land=(_st3_E.sum(0)*price[:,None]).sum(1),st3_anteil=ratio(_st3_E.sum((0,2)),np.maximum(K.sum(1),1e-12)),
-                st3_frei=_st3_frei,st3_grenz=_st3_grenz,''', 1)
+                st3_frei=_st3_frei,st3_grenz=_st3_grenz,st3_inj_land=_st3_inj.sum(1),st3_rueck_land=_st3_rf.sum(1),
+                st3_anlagen_bezahlt=_st3_paid.sum(1),st3_anlagen_gesamt=paid[:,P_FCAP].sum(1),st3_anlagen_budget=_st3_cap_budget.sum(1),st3_kapital_neu=_st3_kapital_neu.sum(1),''', 1)
     return box[0]

@@ -1,0 +1,457 @@
+{
+  "language": "tr",
+  "source": "felder.json",
+  "source_sha256": "215283191d6158821f89396b91fa8ee3553599fceb6341958b786d1aede2a016",
+  "format": "UTF-8 CSV, virgülle ayrılmış, ondalık noktalı. Boş = yok veya uygulanamaz; sıfır = kaydedilmiş sıfır.",
+  "price_basis": "Reel miktarlar kendi model başlangıç değerlemesine dayanır. Reel olarak ayrıca belirtilmedikçe parasal akış ve stoklar belirtilen model yılının fiyatlarını kullanır. WE ortak model para birimidir.",
+  "fields": {
+    "dreipunkte_bemessungsgrundlage_mrd_we": {
+      "definition": "Kalıcı üç puan aktarımının uygulandığı olağan kişisel matrah.",
+      "unit": "milyar WE"
+    },
+    "lauf": {
+      "definition": "Kaydedilen model yolunun benzersiz tanımlayıcısı.",
+      "unit": "tanımlayıcı veya kategori"
+    },
+    "rolle": {
+      "definition": "OHNE: PM olmadan; PM0: olağan kayıt; PM50: erişilebilir kalan gizli gelirin yarısı ayrıca kayda alınır.",
+      "unit": "tanımlayıcı veya kategori"
+    },
+    "zeitraum": {
+      "definition": "historisch: 2006–2024 geçmiş hesabı; zukunft: 2027–2100 ileri hesabı. Dönemlerin model başlangıçları ayrıdır.",
+      "unit": "tanımlayıcı veya kategori"
+    },
+    "vergleich_ohne": {
+      "definition": "Aynı dönemin PM-olmayan karşılaştırma yolunun tanımlayıcısı.",
+      "unit": "tanımlayıcı veya kategori"
+    },
+    "jahr": {
+      "definition": "Model hesaplarının kapanış yılı.",
+      "unit": "yıl"
+    },
+    "land": {
+      "definition": "Sabit model ülke kümesindeki ISO3 ülke kodu.",
+      "unit": "tanımlayıcı veya kategori"
+    },
+    "laenderzahl": {
+      "definition": "Hesaba katılan model ülkesi sayısı.",
+      "unit": "ülke"
+    },
+    "nennerjahr": {
+      "definition": "PM-olmayan karşılaştırma yolunun başlangıç yılı.",
+      "unit": "yıl"
+    },
+    "nenner_reale_erzeugung_ohne_mrd_we": {
+      "definition": "PM-olmayan karşılaştırma yolunun başlangıç yılındaki reel üretimi; üretim endeksinin paydası.",
+      "unit": "milyar WE"
+    },
+    "output_index_ohne_start_100": {
+      "definition": "100 × cari reel üretim / PM olmadan başlangıç reel üretimi. Ülke endeksi kendi başlangıç üretimini kullanır.",
+      "unit": "endeks, PM-olmayan başlangıç üretimi = 100"
+    },
+    "bevoelkerung_mio": {
+      "definition": "Model nüfusu.",
+      "unit": "milyon kişi"
+    },
+    "reale_marktkaeufe_we_pro_person": {
+      "definition": "Kişi başına reel hane alımları; dünya değeri toplam alımların toplam nüfusa bölünmesidir.",
+      "unit": "kişi başına WE"
+    },
+    "unter_kalibrierter_kaufkraftgrenze_zielhilfe_mio": {
+      "definition": "Hedefli yardımdan sonra kalibre edilmiş beslenme alım gücü eşiğinin altında kalan tahmini kişiler. S-08 önceki yılın yuvarlanmamış ülke payını kullanır. Bu ölçüt öğün saymaz.",
+      "unit": "milyon kişi"
+    },
+    "personen_unter_oertlicher_sicherungslinie_mio": {
+      "definition": "Hedefli yardımdan sonra ayrı yerel sepet ve konut sınırının altındaki tahmini kişiler. OHNE için boştur.",
+      "unit": "milyon kişi"
+    },
+    "personen_vor_gezielter_hilfe_unter_oertlicher_linie_mio": {
+      "definition": "Hedefli yardımdan önce yerel sepet ve konut sınırının altındaki tahmini kişiler. OHNE için boştur.",
+      "unit": "milyon kişi"
+    },
+    "unter_oertlicher_linie_je_1000": {
+      "definition": "1.000 × yerel sepet ve konut sınırının altındaki kişiler / nüfus; betimleyici karşılaştırma ölçütü.",
+      "unit": "1.000 kişide"
+    },
+    "s08_gesperrte_traeger": {
+      "definition": "S-08 kapsamında durdurulan ulusal birim sayısı. Önceki yılın payı 0,002 veya üstündeyse durdurulur; altındaysa ilgili uygulamalara izin verilir. Ana hesapta ilk yıl tedbiren durdurulur.",
+      "unit": "ülke"
+    },
+    "s08_vorjahr_verfuegbare_traeger": {
+      "definition": "Önceki yıla ait S-08 ölçümü bulunan ülke sayısı.",
+      "unit": "ülke"
+    },
+    "fehlbetrag_dreimonatsziel_vorjahresende_mrd_we": {
+      "definition": "Yeni üç aylık rezerv hedefi ile önceki yıl sonu rezervi arasındaki pozitif açıkların toplamı; ilk yıl bilinmez.",
+      "unit": "milyar WE"
+    },
+    "laender_unter_dreimonatsziel_am_jahresbeginn": {
+      "definition": "Yıl başında yeni üç aylık rezerv hedefinin altında kalan ülkeler.",
+      "unit": "ülke"
+    },
+    "gemeinsame_ansprueche_3p": {
+      "definition": "Ortak aktarım öncesinde aynı anda pozitif emeklilik ve ulusal devlet ihtiyacı bulunan ülkeler.",
+      "unit": "ülke"
+    },
+    "staat_3p_netto_mrd_we": {
+      "definition": "Ulusal devletin üç puan aktarımı eksi fiilî teslimattan sonra kullanılmayıp iade edilen tutar.",
+      "unit": "milyar WE"
+    },
+    "rente_3p_netto_mrd_we": {
+      "definition": "Emeklilik için üç puan aktarımı eksi iadeler.",
+      "unit": "milyar WE"
+    },
+    "reale_erzeugung_mrd_we": {
+      "definition": "Üretim endeksinin hesabında kullanılan reel nihai üretim.",
+      "unit": "milyar WE"
+    },
+    "reale_marktkaeufe_mrd_we": {
+      "definition": "Konut yatırımı dışındaki reel hane piyasa alımları.",
+      "unit": "milyar WE"
+    },
+    "oeffentliche_planaufgaben_soll_mrd_we": {
+      "definition": "Ulusal ve belediye birimlerinin yıl için planladığı kamu harcamaları.",
+      "unit": "milyar WE"
+    },
+    "oeffentliche_planaufgaben_bezahlt_mrd_we": {
+      "definition": "Aynı yıl içinde ödenen planlı kamu yükümlülükleri.",
+      "unit": "milyar WE"
+    },
+    "oeffentliche_planaufgaben_offen_mrd_we": {
+      "definition": "Planlanan ve ödenen kamu yükümlülükleri arasındaki pozitif ülke açıklarının toplamı; başka yerdeki fazlalar otomatik olarak düşülmez.",
+      "unit": "milyar WE"
+    },
+    "rentenauszahlung_offen_mrd_we": {
+      "definition": "Ödemeden sonra kalan birikmiş emeklilik borcu; dönem başından devreden stoktur, cari yıllık emeklilik ödemesi değildir.",
+      "unit": "milyar WE"
+    },
+    "rente_bezahlt_mrd_we": {
+      "definition": "Yıl içinde fiilen ödenen olağan emeklilik tutarı; yıllık akıştır.",
+      "unit": "milyar WE"
+    },
+    "staatseinnahmen_gebucht_mrd_we": {
+      "definition": "Kaydedilen ulusal vergi geliri; diğer aktarımlar ayrı gösterilir.",
+      "unit": "milyar WE"
+    },
+    "gemeindeeinnahmen_gebucht_mrd_we": {
+      "definition": "Vergi dağılımından belediyeye kaydedilen gelir.",
+      "unit": "milyar WE"
+    },
+    "sozialhilfe_offen_mrd_we": {
+      "definition": "Cari bütçe yılında karşılanamayan sosyal yardım.",
+      "unit": "milyar WE"
+    },
+    "sozialhilfe_bezahlt_mrd_we": {
+      "definition": "Yıl içinde fiilen ödenen sosyal yardım.",
+      "unit": "milyar WE"
+    },
+    "steuereinnahmen_insgesamt_mrd_we": {
+      "definition": "Kamu düzeyleri arasında dağıtılmadan önce kaydedilen toplam vergi geliri; cari yıl fiyatlarıyla.",
+      "unit": "milyar WE"
+    },
+    "buerger_grundauszahlung_mrd_we": {
+      "definition": "Yurttaş fonunun yıl içinde yaptığı temel ödeme.",
+      "unit": "milyar WE"
+    },
+    "persoenliche_buergerabgabe_mrd_we": {
+      "definition": "Gelir üst sınırı tahsilatından fona düşen pay dâhil kişisel yurttaş fonu katkısı.",
+      "unit": "milyar WE"
+    },
+    "obergrenzenzufluss_buerger_mrd_we": {
+      "definition": "Kişisel gelir üst sınırı tahsilatından yurttaş fonuna düşen ve ayrı gösterilen pay.",
+      "unit": "milyar WE"
+    },
+    "gewinnabgabe_mrd_we": {
+      "definition": "Yıl içinde fiilen kaydedilen kâr katkısı.",
+      "unit": "milyar WE"
+    },
+    "zusaetzliche_lohnbasis_mrd_we": {
+      "definition": "İlave kayıt varsayımıyla kaydedilen önceden gizli brüt ücret matrahı; katkı kesintilerinden önce.",
+      "unit": "milyar WE"
+    },
+    "zusaetzliche_gewinnbasis_mrd_we": {
+      "definition": "İlave kayıt varsayımıyla kaydedilen önceden kayıt dışı işletme kârı matrahı.",
+      "unit": "milyar WE"
+    },
+    "zusaetzliche_versicherergewinnbasis_mrd_we": {
+      "definition": "İlave kayıt varsayımıyla ayrıca kaydedilen sigortacı kârı matrahı.",
+      "unit": "milyar WE"
+    },
+    "buergerreserve_jahresbeginn_mrd_we": {
+      "definition": "Yıl başındaki yurttaş rezervi; stok.",
+      "unit": "milyar WE"
+    },
+    "buergerreserve_jahresende_mrd_we": {
+      "definition": "Yıl sonundaki yurttaş rezervi; stok.",
+      "unit": "milyar WE"
+    },
+    "buergerreserve_ziel_mrd_we": {
+      "definition": "Yurttaş rezervinin üç aylık hedefi; hedef stok.",
+      "unit": "milyar WE"
+    },
+    "allgemeine_staatshilfe_endbuchung_mrd_we": {
+      "definition": "Yurttaş fonunun ulusal devlete fiilen ödediği genel yardım.",
+      "unit": "milyar WE"
+    },
+    "allgemeine_staatshilfe_vorlauf_mrd_we": {
+      "definition": "B-04 ile fakat ortak ek puanlar olmadan kontrol aşamasındaki genel yardım.",
+      "unit": "milyar WE"
+    },
+    "nationaler_finanzbedarf_vor_3p_mrd_we": {
+      "definition": "Genel yardımdan sonra ve ek puanlardan önce doğrulanmış ulusal finansman açığı.",
+      "unit": "milyar WE"
+    },
+    "nationaler_finanzbedarf_nach_3p_mrd_we": {
+      "definition": "Ayrı yıl sonu hesaplaşmasından sonra kalan ulusal finansman açığı.",
+      "unit": "milyar WE"
+    },
+    "renten_finanzbedarf_vor_3p_mrd_we": {
+      "definition": "Genel yardımdan sonra ve ek puanlardan önceki emeklilik finansman açığı.",
+      "unit": "milyar WE"
+    },
+    "renten_finanzbedarf_nach_3p_mrd_we": {
+      "definition": "Hesaplaşmadan sonra kalan emeklilik finansman ihtiyacı.",
+      "unit": "milyar WE"
+    },
+    "staat_3p_brutto_mrd_we": {
+      "definition": "Ulusal amaç hesabına yapılan brüt aktarım.",
+      "unit": "milyar WE"
+    },
+    "staat_3p_rueckgabe_mrd_we": {
+      "definition": "Ulusal amaç hesabında kullanılmayıp yurttaş fonuna iade edilen kaynak.",
+      "unit": "milyar WE"
+    },
+    "rente_3p_brutto_mrd_we": {
+      "definition": "Emeklilik amaç hesabına yapılan orantılı brüt aktarım.",
+      "unit": "milyar WE"
+    },
+    "rente_3p_rueckgabe_mrd_we": {
+      "definition": "Emeklilik amaç hesabında kullanılmayıp iade edilen kaynak.",
+      "unit": "milyar WE"
+    },
+    "zweckkasse_nachgezahlter_staatslohn_mrd_we": {
+      "definition": "Amaç kaynaklarından ayrıca ödenen, daha önce karşılanamamış ulusal ücretler.",
+      "unit": "milyar WE"
+    },
+    "zweckkasse_zivile_leistungen_mrd_we": {
+      "definition": "Amaç kaynaklarından fiilen ödenen ek sivil hizmetler.",
+      "unit": "milyar WE"
+    },
+    "zweckkasse_nationale_leistungen_mrd_we": {
+      "definition": "Amaç kaynaklarından teslim alınan ve ödenen ek ulusal hizmetler.",
+      "unit": "milyar WE"
+    },
+    "zweckkasse_infrastruktur_mrd_we": {
+      "definition": "Amaç kaynaklarından teslim alınan ve ödenen ek ülke içi altyapı.",
+      "unit": "milyar WE"
+    },
+    "zweckkasse_umstellung_mrd_we": {
+      "definition": "Fiilen ödenen ek sivil dönüşüm hizmetleri.",
+      "unit": "milyar WE"
+    },
+    "altliefervertraege_endbestand_mrd_we": {
+      "definition": "Tek tek incelenmek üzere devreden, çözümlenmemiş eski askerî tedarik talepleri; stok.",
+      "unit": "milyar WE"
+    },
+    "militaer_neukauf_mrd_we": {
+      "definition": "Reforma katılımdan sonra fiilen yapılan doğrudan askerî yeni alım.",
+      "unit": "milyar WE"
+    },
+    "zivile_leistungen_mit_sozialen_zuschuessen_mrd_we": {
+      "definition": "Sosyal sübvansiyonlar dâhil karma sivil hizmet bütçesi.",
+      "unit": "milyar WE"
+    },
+    "s08_waren_brutto_mrd_we": {
+      "definition": "İadelerden önce fiilen tahsil edilen isteğe bağlı mal ek katkısı.",
+      "unit": "milyar WE"
+    },
+    "s08_erstattung_mrd_we": {
+      "definition": "Mal ek katkısının fiilî iadeleri.",
+      "unit": "milyar WE"
+    },
+    "s08_staat_mrd_we": {
+      "definition": "İadelerden sonra ulusal devletin net mal ek katkısı geliri.",
+      "unit": "milyar WE"
+    },
+    "s08_grund_brutto_mrd_we": {
+      "definition": "Aktarım öncesinde fiilen tahsil edilen ek arazi katkısı.",
+      "unit": "milyar WE"
+    },
+    "s08_gemeinde_mrd_we": {
+      "definition": "Ek arazi katkısından belediyelere fiilen aktarılan pay.",
+      "unit": "milyar WE"
+    },
+    "s08_umbau_zurueckgestellt_mrd_we": {
+      "definition": "Koruma kuralı uyarınca ertelenen isteğe bağlı sivil dönüşüm; model fiyatlarıyla yıllık ihtiyaç.",
+      "unit": "milyar WE"
+    },
+    "s08_umbau_bestellungen_mrd_we": {
+      "definition": "Sivil dönüşüm için fiilî ulusal sipariş bütçesi.",
+      "unit": "milyar WE"
+    },
+    "s08_umbau_lieferung_real_mrd_we": {
+      "definition": "Sabit model fiyatlarıyla teslim edilen sivil dönüşüm üretimi.",
+      "unit": "milyar WE"
+    },
+    "s08_umbau_bezahlt_mrd_we": {
+      "definition": "Sivil dönüşüm için fiilen ödenen faturalar.",
+      "unit": "milyar WE"
+    },
+    "s08_stadt_vortrag_anfang_real_mrd_we": {
+      "definition": "Sabit model fiyatlarıyla ertelenmiş ortak projelerin başlangıç stoku.",
+      "unit": "milyar WE"
+    },
+    "s08_stadt_vortrag_zugang_real_mrd_we": {
+      "definition": "Sabit model fiyatlarıyla yeni ertelenen yıllık ortak proje teslimatı.",
+      "unit": "milyar WE"
+    },
+    "s08_stadt_vortrag_abgang_real_mrd_we": {
+      "definition": "Önceden ertelenmiş projelerin yıl içinde tamamlanan teslimatı; sabit model fiyatlarıyla.",
+      "unit": "milyar WE"
+    },
+    "s08_stadt_vortrag_ende_real_mrd_we": {
+      "definition": "Sabit model fiyatlarıyla ertelenmiş ortak projelerin yıl sonu stoku.",
+      "unit": "milyar WE"
+    },
+    "s08_stadt_bestellungen_mrd_we": {
+      "definition": "Alıcı ülkedeki ortak şehir projelerinin fiilî sipariş bütçesi.",
+      "unit": "milyar WE"
+    },
+    "s08_stadt_bezahlt_mrd_we": {
+      "definition": "Alıcı ülkedeki ortak şehir projeleri için fiilî ödemeler.",
+      "unit": "milyar WE"
+    },
+    "stadt_3p_brutto_mrd_we": {
+      "definition": "Belediye hesabına üç puandan gelen yıllık brüt aktarım.",
+      "unit": "milyar WE"
+    },
+    "buerger_erstverteilung_mrd_we": {
+      "definition": "Üç puanın tüm alıcılarından sonra kalan olağan ilk yurttaş dağıtımı.",
+      "unit": "milyar WE"
+    },
+    "stadt_infrastruktur_soll_mrd_we": {
+      "definition": "Kamu yatırımının planlanan belediye payı.",
+      "unit": "milyar WE"
+    },
+    "stadt_infrastruktur_bezahlt_mrd_we": {
+      "definition": "Teslim edilmeyen kısımlar iade edildikten sonra fiilen ödenen belediye yatırım payı.",
+      "unit": "milyar WE"
+    },
+    "stadt_infrastruktur_offen_mrd_we": {
+      "definition": "Belediye yatırım payındaki pozitif açık.",
+      "unit": "milyar WE"
+    },
+    "stadt_gebuehren_mrd_we": {
+      "definition": "Hanelerin belediyeye fiilen ödediği hizmet ücretleri.",
+      "unit": "milyar WE"
+    },
+    "stadt_ueberschuss_buergertopf_mrd_we": {
+      "definition": "Belediye fazlasından yurttaş fonuna fiilen dönen tutar.",
+      "unit": "milyar WE"
+    },
+    "stadt_wohnungsbau_bezahlt_mrd_we": {
+      "definition": "Teslim edilmeyen kısımlar iade edildikten sonra fiilen ödenen belediye konut inşaatı.",
+      "unit": "milyar WE"
+    },
+    "stadt_wohnungen_bestand_mrd_we": {
+      "definition": "Kapanış yılı fiyatlarıyla belediye konut stoku; yıllık akış değildir.",
+      "unit": "milyar WE"
+    },
+    "stadt_mieteinnahmen_mrd_we": {
+      "definition": "Belediyenin yıl içinde aldığı model kira geliri.",
+      "unit": "milyar WE"
+    },
+    "stadt_3p_rueckgabe_mrd_we": {
+      "definition": "Konut hedefine ulaşıldıktan sonra kullanılmayıp iade edilen üç puan kaynakları.",
+      "unit": "milyar WE"
+    },
+    "stadt_zweckvorrat_anfang_mrd_we": {
+      "definition": "Cari yıl üç puan girişlerinden önceki amaç bakiyesi; başlangıç stoku.",
+      "unit": "milyar WE"
+    },
+    "stadt_zweckvorrat_neu_mrd_we": {
+      "definition": "Belediyenin üç puan amaç bakiyesine yıl içindeki tüm girişler.",
+      "unit": "milyar WE"
+    },
+    "stadt_zweckvorrat_infrastruktur_mrd_we": {
+      "definition": "İadelerden sonra öncelikli altyapı için fiilen kullanılan amaç kaynakları.",
+      "unit": "milyar WE"
+    },
+    "stadt_zweckvorrat_wohnen_mrd_we": {
+      "definition": "Altyapıdan sonra konut için fiilen kullanılan amaç kaynakları.",
+      "unit": "milyar WE"
+    },
+    "stadt_zweckvorrat_anpassung_mrd_we": {
+      "definition": "Amaç bakiyesinin mevcut likiditeye ayrı kaydedilen indirimi; ek para akışı değildir.",
+      "unit": "milyar WE"
+    },
+    "stadt_zweckvorrat_ende_mrd_we": {
+      "definition": "Yıl sonu amaç bakiyesi; stok.",
+      "unit": "milyar WE"
+    },
+    "stadtbetriebe_anlage_mrd_we": {
+      "definition": "Sahip şehirlerin iadelerden önce yıl içinde sağladığı özsermaye.",
+      "unit": "milyar WE"
+    },
+    "stadtbetriebe_anlage_ausland_mrd_we": {
+      "definition": "Planlanan belediye özsermayesinin yurt dışında yatırıma yönlendirilen bölümü.",
+      "unit": "milyar WE"
+    },
+    "stadtbetriebe_bezahlt_mrd_we": {
+      "definition": "İadelerden sonra tesis alımları için fiilen kullanılan sahip-şehir özsermayesi.",
+      "unit": "milyar WE"
+    },
+    "stadtbetriebe_rueckgabe_mrd_we": {
+      "definition": "Finansmanı sağlayan sahip şehirlere iade edilen kullanılmamış özsermaye.",
+      "unit": "milyar WE"
+    },
+    "stadtbetriebe_zufluss_ziel_mrd_we": {
+      "definition": "Tüm şehirlerin iadelerden önce alıcı ülkedeki işletmelere sağladığı özsermaye.",
+      "unit": "milyar WE"
+    },
+    "stadtbetriebe_rueckgabe_ziel_mrd_we": {
+      "definition": "Alıcı ülkedeki işletmelerin sahip şehirlere iade ettiği özsermaye.",
+      "unit": "milyar WE"
+    },
+    "stadtbetriebe_anlagen_bezahlt_mrd_we": {
+      "definition": "Alıcı ülkede fiilen ödenen işletme tesislerinin belediye kaynaklarıyla finanse edilen bölümü.",
+      "unit": "milyar WE"
+    },
+    "betriebsanlagen_insgesamt_bezahlt_mrd_we": {
+      "definition": "Tüm finansman kaynaklarıyla alıcı ülkede fiilen ödenen işletme tesisi alımları.",
+      "unit": "milyar WE"
+    },
+    "stadtbetriebe_anlagenbudget_mrd_we": {
+      "definition": "Ödeme takviminden önce, belediye finansmanı dâhil başlangıçta yetkilendirilmiş tesis bütçesi.",
+      "unit": "milyar WE"
+    },
+    "stadtbetriebe_neues_kapital_real_mrd_we": {
+      "definition": "Alıcı ülkede amortisman öncesi yeni reel belediye tesis stoku; sabit model fiyatlarıyla.",
+      "unit": "milyar WE"
+    },
+    "stadtbetriebe_dividende_eigentum_mrd_we": {
+      "definition": "Yurt dışı ortaklıklar dâhil sahip şehirlerin aldığı temettüler.",
+      "unit": "milyar WE"
+    },
+    "stadtbetriebe_dividende_ziel_mrd_we": {
+      "definition": "Alıcı ülkedeki işletmelerin belediye sahiplerine ödediği temettüler.",
+      "unit": "milyar WE"
+    },
+    "stadtbetriebe_kapital_eigentum_mrd_we": {
+      "definition": "Alıcı ülkenin cari yıl fiyatlarıyla sahip-şehir açısından sermaye payları stoku.",
+      "unit": "milyar WE"
+    },
+    "stadtbetriebe_kapital_ziel_mrd_we": {
+      "definition": "Cari yıl fiyatlarıyla alıcı ülkedeki işletmelerin belediye sermayesi stoku.",
+      "unit": "milyar WE"
+    },
+    "stadtbetriebe_freier_zuwachs_mrd_we": {
+      "definition": "Yatırım oranı ve kapasite sınırları uygulanmadan önce yatırım için kullanılabilir belediye kasa artışı.",
+      "unit": "milyar WE"
+    },
+    "stadtbetriebe_grenzsaldo_mrd_we": {
+      "definition": "Belediye özsermayesi, iadeler ve temettülerden alıcı ülkeye net giriş; negatif olabilir.",
+      "unit": "milyar WE"
+    }
+  }
+}

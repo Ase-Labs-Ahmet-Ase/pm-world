@@ -1,0 +1,63 @@
+{
+  "production_default": "wiederanlauf",
+  "author_decision": "2026-12-03",
+  "service_step_per_year": 0.25,
+  "protective_gate_unchanged": true,
+  "payout_growth_cap": false,
+  "integrated_cli": "--s08-modus",
+  "legacy_option": "basis",
+  "checks": [
+    {
+      "mode": "historical",
+      "production_name": "H_PLUS_UMBAU_NAHRUNG_Q500_REGEL",
+      "cli_default": "wiederanlauf",
+      "raw_setting": "wiederanlauf",
+      "fields": 491,
+      "years": [
+        "2006",
+        "2007",
+        "2008"
+      ],
+      "all_raw_common_values_exact_equal": true,
+      "cash_error_max": 5.820766091346741e-11,
+      "source_exact_equal": true,
+      "reach": 1.0
+    },
+    {
+      "mode": "future",
+      "production_name": "PLUS_UMBAU_NAHRUNG_Q500_REGEL",
+      "cli_default": "wiederanlauf",
+      "raw_setting": "wiederanlauf",
+      "fields": 491,
+      "years": [
+        "2027",
+        "2028",
+        "2029"
+      ],
+      "all_raw_common_values_exact_equal": true,
+      "cash_error_max": 7.275957614183426e-11,
+      "source_exact_equal": true,
+      "reach": 1.0
+    },
+    {
+      "mode": "future",
+      "production_name": "PLUS_UMBAU_NAHRUNG_Q500_REGEL",
+      "cli_default": "wiederanlauf",
+      "cli_selected": "basis",
+      "raw_setting": "basis",
+      "fields": 491,
+      "years": [
+        "2027",
+        "2028",
+        "2029"
+      ],
+      "all_raw_common_values_exact_equal": true,
+      "cash_error_max": 9.276845958083868e-11,
+      "source_exact_equal": null,
+      "reach": 1.0
+    }
+  ],
+  "existing_regression_tests_passed": 20,
+  "generated_model_sha256": "41e61241a3900eee3be32d2bed4a5dc1865d779e5b9d0594c29cda1f5bd2f8bc",
+  "generated_model_exact_equal_to_calculated_full_variant": true
+}

@@ -1,0 +1,44 @@
+{
+  "variant_checks": [
+    {
+      "mode": "basis",
+      "compile": true,
+      "replay_state_captured": true,
+      "exact_decision_boundaries": true,
+      "patched_sha256": "8a6fcb330e5d7901f60198d3e7e2dc2a0fa1e00ee46cf81a56014705d18a1bfc"
+    },
+    {
+      "mode": "mittel2",
+      "compile": true,
+      "replay_state_captured": true,
+      "exact_decision_boundaries": true,
+      "patched_sha256": "ccc54c647aeebc2a2f9346ab1b69ee9c1397377e508e9d1f8ddc7a0b9e9ba8d1"
+    },
+    {
+      "mode": "hysterese",
+      "compile": true,
+      "replay_state_captured": true,
+      "exact_decision_boundaries": true,
+      "patched_sha256": "3bef9808cfdb7072f6fd2d856ed5325342830937eab669d07fb3b2e141e6713a"
+    },
+    {
+      "mode": "dienstegrad",
+      "compile": true,
+      "replay_state_captured": true,
+      "exact_decision_boundaries": true,
+      "patched_sha256": "e282c4bf29b2ff84a6cf4d5a409c8baa366485a9cef0ef61605292b1f0670245"
+    },
+    {
+      "mode": "wiederanlauf",
+      "compile": true,
+      "replay_state_captured": true,
+      "exact_decision_boundaries": true,
+      "patched_sha256": "d3da9eaafdedab0809acd671550cf51092f6ff6998746be3ccdd7f00b4636a51"
+    }
+  ],
+  "reach90_exact_published_scalar_semantics": true,
+  "base_reach100_quote": 0.0,
+  "reach90_quote": 0.05987063256829237,
+  "before_quote": 0.5987063256829237,
+  "no_product_changes": true
+}

@@ -1,6 +1,18 @@
 # Methode: Schwelle „ausreichende Ernährung“, eine Person je 500
 
-Stand 1. Dezember 2026 (Stufen 2 und 3 der Rechenkern-Korrektur; Regel zur Ernährungsschwelle unverändert seit 29. November 2026).
+Stand 3. Dezember 2026 · Fassung 1.9.8-korrektur. Technische Korrekturen und der ausdrücklich freigegebene gestufte Wiederanlauf der zusätzlichen Dienstefinanzierung sind eingearbeitet.
+
+## Korrekturen und Regelentscheid vom 3. Dezember 2026
+
+- Kommunales Eigenkapital ist im Terminmarkt ausschließlich für Anlagen reserviert. Nicht gelieferte Anteile gehen an die Stadt zurück. Bezahlung und erworbenes Eigentum verwenden dieselbe Grundlage; die Betriebskasse darf das reservierte Geld nicht für Inputs verbrauchen.
+- Die allgemeine Staatshilfe B-04 wird vor der gesamten Drei-Punkte-Entnahme bemessen, einschließlich des Stadtanteils. Verfügbare Mittel und tatsächlicher Bedarf begrenzen die Zahlung weiterhin.
+- Drei-Punkte-Zweckmittel bezahlen zuerst den städtischen Investitionsanteil; nur ihr danach verbleibender Teil finanziert Wohnungen. Rückgaben für nicht gelieferte Infrastruktur gehen in den Zweckvorrat zurück.
+- Städtische Beteiligungen erhalten bei gleichem Kapitalanspruch ihren Anteil an der Bruttodividende. Der vorherige private Auslandsabzug mindert diesen Anspruch nicht nochmals.
+- **Neue, vom Urheber bestätigte S-08-Diensteregel:** Nach einer Freigabe kehrt nur die zusätzliche Finanzierung öffentlicher Dienste aus dem Bürgertopf in Schritten von 25 Prozentpunkten je Jahr zurück: 0,25; 0,50; 0,75; 1,00. Bei erneuter Sperre fällt sie sofort auf null. Die normale Menschenhilfe läuft weiter. Dies ist keine Begrenzung der Bürgerauszahlung um 25 Prozent.
+- Die binäre Schutzsperre für Waren-/Bodenzuschläge und neue freiwillige Vorhaben bleibt unverändert: bei Vorjahresquote ab einschließlich 0,002 gesperrt. Die graduelle Rückkehr betrifft ausschließlich die zusätzliche Dienstefinanzierung.
+- Der alternative bisherige Dienstepfad bleibt über `prueflauf.py --s08-modus basis` nachrechenbar. Der neue Hauptpfad verwendet `--s08-modus wiederanlauf` als Standard.
+
+Die Variantenvergleiche zeigen Vorteile und Kosten; auch die neue Regel beseitigt langfristige Auszahlungsschwankungen nicht vollständig. Produktion, reale Käufe, offene öffentliche Aufgaben und Ernährungslücke sind gemeinsam zu beurteilen.
 
 ## Stufe 2: Aufgaben, Löhne, Gebühren und die drei Punkte
 
@@ -22,7 +34,7 @@ Seit dem 1. Dezember 2026 rechnen alle Läufe mit diesen Regeln (`stufe2.py`, Ei
   Wohnungen zählen nicht als Infrastruktur, die die Produktivität hebt (Abnutzung 2 % im Jahr).
 - **Mieten:** 4 % des Wohnungsbestands im Jahr. Die Mieter zahlen an die Stadt statt an private Vermieter; im Modell
   kommt das Geld deshalb aus der Kasse der Dienstleister, höchstens 30 % davon.
-- Kontrolllauf ohne Stufe 2 (Kennung `_OHNEST2_`): gibt den Stand vor Stufe 2 exakt wieder (444 Felder, keine Abweichung).
+- Die frühere Kontrollprüfung ohne Stufe 2 ist in der archivierten Fassung 1.9.7 dokumentiert. Aktuelle Fehler- und Mittelzuordnungsprüfungen stehen im Nachweis dieser Ausgabe.
 
 ## Stufe 3: städtische Betriebe, Energie und gemeinsame Beteiligungen der Städte
 
@@ -40,7 +52,7 @@ Seit dem 1. Dezember 2026 (abends) rechnen alle Läufe zusätzlich mit `stufe3.p
   Aufgabe geht die Hälfte ihres Überschusses aus Gebühren, Mieten und Ausschüttungen in den Bürgertopf.
 - **Grenzen:** alle Städte zusammen höchstens ein Drittel des Kapitals einer Branche je Land; je Jahr höchstens 10 % der gewöhnlichen
   Anlagenbestellung; keine neuen Anteile, wo die Schwelle oben erreicht ist oder im Vorjahr Nahrung oder Industrie und Bau knapp waren.
-- Kontrolllauf ohne Stufe 3 (Kennung `_OHNEST3_`): gibt den Stand von Stufe 2 exakt wieder (466 Felder, keine Abweichung).
+- Ohne Stufe-3-Finanzierung delegiert der neue Marktpfad an die ursprüngliche Funktion. Ein eigener Regressionstest prüft diese Gleichheit.
 
 ## Die Regel
 
@@ -73,12 +85,12 @@ Je Land und Jahr wird geschätzt, wie viele Menschen nach gezielter Hilfe unter 
 
 ## Was geprüft ist
 
-- Alle 50 Kassenprüfungen liegen in allen sechs Läufen unter 1e-6.
-- Die Quote im Lauf stimmt je Land und Jahr mit der Auswertung überein (größte Abweichung 0).
+- Die neu berechneten Haupt- und Kontrollläufe bestehen die Kassen-, Länder-, Finanzierungs-, Eigentums- und Zweckmittelprüfungen; tatsächliche Anzahlen und größte Reste stehen in `nachweis.json`.
+- Die Vektormessung und eine elementweise skalare Gegenrechnung werden über alle veröffentlichten PM-Länderjahre abgeglichen; Rundungstoleranz und Ergebnis stehen im aktuellen Nachweis.
 - In jedem Länderjahr ist genau dann gesperrt, wenn die Ernährungsquote des Vorjahrs mindestens 0,002 beträgt.
   In keinem gesperrten Länderjahr wird ein Zuschlag erhoben oder ein freiwilliges Vorhaben neu bestellt.
-- Ein zweiter vollständiger Rechengang ergab dieselben Werte.
-- Eine zweite, unabhängige Prüfung von Programmtext und Läufen fand keinen Rechenfehler.
+- Haupt- und Startkontrollreihen wurden vollständig neu berechnet. Der integrierte Wiederanlauf wird zusätzlich mit den vorher getrennt gerechneten Kandidatenpfaden verglichen.
+- Kleine unabhängige Gegenfälle prüfen ausdrücklich Nichtlieferung, Teillieferung, zwei Finanzierungsquellen, Zweckbindung, vollständige drei Punkte und Dividendenansprüche. Das ist keine Garantie empirischer Gültigkeit oder vollständiger Fehlerfreiheit.
 
 ## Grenzen
 
@@ -88,10 +100,8 @@ Je Land und Jahr wird geschätzt, wie viele Menschen nach gezielter Hilfe unter 
   noch den Zustand vor der Hilfe zeigt. Im dritten Jahr sind es 8.
 - Die Messung schätzt Kaufkraft. Sie beobachtet keine Mahlzeiten und keine einzelnen Personen.
 - Weil die Sperre am Vorjahr hängt, wechseln manche Länder Jahr für Jahr zwischen gesperrt und frei
-  (mit Stufe 2 in 34 Ländern mindestens achtmal zwischen 2028 und 2057, vorher 27). Mittelwerte über mehrere Jahre
-  glätten diesen Wechsel; einzelne Jahre schwanken dort stärker.
-- Das Modell kennt keine einzelnen Städte und keinen eigenen Wohnungsmarkt. Städtische Betriebe, Energieversorgung
-  und gemeinsame Investitionen mehrerer Städte sind in Stufe 2 noch nicht gerechnet.
+  und die Auszahlungen schwanken. Der freigegebene Wiederanlauf dämpft diese Rückkopplung, beseitigt sie aber nicht vollständig. Die öffentlichen Variantenvergleiche nennen Zeitraum, Definition und Nebenwirkungen. Mehrjahresmittel in einer Grafik ändern den Mechanismus nicht.
+- Das Modell kennt keine einzelnen Städte und keinen eigenen Wohnungsmarkt. Städtische Betriebe und gemeinsame Investitionen werden in Stufe 3 aggregiert abgebildet; Energie ist Teil von Industrie, Energie und Bau und kein eigener Strommarkt.
 
 ## Nachrechnen
 

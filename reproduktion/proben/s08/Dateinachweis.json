@@ -1,0 +1,19 @@
+{
+  "dateien_sha256": {
+    "Defaultidentitaet.json": "343bbbd35f7487e3542f245dfdd697fa4c7870c68d1b3625773f7f4872d12abd",
+    "README.txt": "8c94c93e17e27bd2f60853d0503fff45c81ee161873b0d73b41296f3b76556bf",
+    "Reichweiten_Rueckkopplung.json": "d027e9127c19d267c7a6dd226db641d191e3b370a64fc1227de16059b6700ded",
+    "run_variant.py": "037505e477e97e702f2dee38f2932fe327b275212cf5a489fe951fb29e99a3dd",
+    "s08_integration.py": "a501cc955e7a280f2e17b3a02dde4dea7c2d2023eac349162d7c94b0cd3e01f6",
+    "S08_Varianten_Methodik.txt": "1a35fcf7fa95d4a084db3bfa78f81851ee559e9a119b0efda567a869c7322c55",
+    "Spaete_Dynamik.json": "ee0e057abf1cebbc05f454fbf3521edc424d2c711001af99762cb5c0d9a51fc6",
+    "summarize.py": "9c9492b3cf0bc9b67bed81cc4a9b68a060899ce0491cb578b5b0e89a6d5cb4ee",
+    "test_variants.py": "cdf4c8d178d32c38cf3658b78cdddc2c03b9b2cf6a000a2877449c82684ce36e",
+    "variant_patch.py": "4ac3eee96cfa60ccdb082df0d3b9b3c50c715e59c05635c9c4b8bb1ffacb9289",
+    "variant_tests.json": "01c822640df860fa236ebbac144a745626408c7694fa43ae77a8868e28791b2a",
+    "Vergleich.csv": "bf0d429dd5260bb5f99b99616b0e59e1240d0df499ab864ec285d21953830756",
+    "Vergleich.json": "383b45307402a4692742883f88a54335a860ad32c1f4c788f6e17742f0566f04"
+  },
+  "author_decision": "2026-12-03",
+  "current_production_default": "wiederanlauf"
+}

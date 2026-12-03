@@ -1,0 +1,2 @@
+# Preserve the manifest bytes exactly on every platform, including Windows.
+* -text

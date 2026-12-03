@@ -1,0 +1,9 @@
+{
+  "regel": "Im Kontrolllauf sind betroffene Maßnahmen ohne Vorjahresmessung im ersten Jahr frei; im Hauptlauf vorsorglich gesperrt. Alle übrigen korrigierten Regeln sind identisch.",
+  "welt_sha256": "b79b2c3989b82651624d724184612f3855425aa6cbd261705149c935e81a3c63",
+  "kontrollarchive_sha256": {
+    "H_PLUS_UMBAU_NAHRUNG_Q500_STARTFREI_REGEL": "c30209a225c3a357a1281dee324972b5023d21a964e39ed96109ec4bcbe8287d",
+    "PLUS_UMBAU_NAHRUNG_Q500_STARTFREI_REGEL": "551368a996ede8263f53fc46295539f1ca1d2d3a7cbb07d6928db1b4821bc0ed"
+  },
+  "zeilen": 93
+}

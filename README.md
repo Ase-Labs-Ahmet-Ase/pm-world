@@ -7,10 +7,15 @@ It follows what happens to purchasing power, nutrition, public budgets and citie
 hidden are recorded and a fixed share flows into a citizen fund.
 
 - **Portal with all figures, countries and rules:** https://pm-world.pages.dev
-- **5-minute film:** [English](https://youtu.be/KeyT9_ZeJgI) · [Deutsch](https://youtu.be/NJsFGmDE5i0) · [Türkçe](https://youtu.be/7ifpXZuguSg)
+- **Earlier 1.9.7 films on YouTube:** [English](https://youtu.be/KeyT9_ZeJgI) · [Deutsch](https://youtu.be/NJsFGmDE5i0) · [Türkçe](https://youtu.be/7ifpXZuguSg). The current correction edition is explained on the portal.
 - **Data page:** https://pm-world.pages.dev/world/wirtschaft/daten-en
 
 These are model calculations, not forecasts.
+
+**Correction edition 1.9.8 (3 December 2026):** municipal investment refunds and ownership, B-04, earmarked infrastructure financing and municipal dividends are corrected. The author approved restarting only additional citizen-fund service financing in steps of 25 percentage points after S-08 clearance; the hunger pause for surcharges and voluntary projects remains strict. Comparative scenarios disclose the trade-offs and remaining oscillations. See `reproduktion/instrument/Methode.md`, `reichweite.csv`, and the scenario comparisons.
+
+For the tested numerical environment use Python 3.10 and NumPy 2.2.6 (`python -m pip install -r requirements.txt`). Package verification itself uses only the standard library.
+
 
 ## What the model covers
 
@@ -49,7 +54,10 @@ cd reproduktion
 python -B pruefen.py
 ```
 
-Expected output: `Paket in Ordnung: 35 Dateien, 279 Weltjahre, 53847 Länderjahre.`
+The success message reports the actual file count, 279 world years and 53,847 country years.
+The checker also validates exact country/year keys, finite numbers, world/country sums, S-08,
+three-point transfers, municipal investment balances, and all six model-index columns of the
+185-country panel. Checksums alone do not establish these semantic properties.
 
 ## Recompute the series
 
@@ -61,7 +69,27 @@ Unpack them into the same empty folder:
 | `kern/PM_World_1-9-7_reproduzierbar.zip` – kernel and inputs ([portal copy](https://pm-world.pages.dev/world/archiv/stand-vor-gesamtupdate/world/wirtschaft/pruefung197/PM_World_1-9-7_reproduzierbar.zip)) | `92c20fd3e69e1718474276ada60eec72eb5f848f6baf92e71acf8f0e69557657` |
 | `kern/PM_World_1-9-7_Referenzlaeufe.zip` – reference runs and starting data ([portal copy](https://pm-world.pages.dev/world/archiv/stand-vor-gesamtupdate/world/wirtschaft/pruefung197/PM_World_1-9-7_Referenzlaeufe.zip)) | `383822bc79450580345090a08da96de5c818d2e079b7193ca1d019ec5f6d687f` |
 
-Then run the commands from `reproduktion/LESEN.md` (section „Die Reihen neu berechnen“). A run to 2100 takes about five minutes.
+First, from the unpacked `PM_World_1-9-7` folder, generate the two current without-reform baselines:
+
+```text
+python -B -X utf8 rechnen_197.py KR_ROHNE KR_OHNE2100
+```
+
+Then run the four PM series and table-export commands from `reproduktion/LESEN.md` (section „Die Reihen neu berechnen“). A run to 2100 takes about five minutes.
+
+## Reproducibility and municipal corrections
+
+The correction instrument fixes undelivered municipal-investment refunds and capital attribution,
+the general-support assessment base, earmarked funds used before housing, and the municipal dividend basis.
+New CSV fields expose the associated transfers, refunds, paid assets and stocks with explicit units.
+These are corrections to the implementation of the documented rules; sensitivity scenarios and
+empirical validity must be assessed separately.
+
+The original kernel archives remain unchanged. The instrument verifies their extracted contents
+before importing kernel code. Use all instrument files from the same package version, including
+`kern_dateien_sha256.json` and `stadtanlagen.py`. Raw instrument archives use deterministic gzip;
+`roh_inhalt_sha256` additionally fingerprints their uncompressed JSON contents.
+`.gitattributes` preserves manifest bytes on Windows and other Git clients.
 
 ## Data sources
 
@@ -83,11 +111,12 @@ The terms of each source apply. Please cite the source when you reuse them.
 
 ## Cite
 
-Ahmet Ase (2026): *PM World – open model calculation for 193 economies* (version 1.9.7-stufe3). Zenodo.
-https://doi.org/10.5281/zenodo.24759686
+Ahmet Ase (2026): *PM World – open model calculation for 193 economies* (version 1.9.8-korrektur). Zenodo.
+https://doi.org/10.5281/zenodo.24759685
 
 - Always the latest version: https://doi.org/10.5281/zenodo.24759685
-- This version (1.9.7-stufe3): https://doi.org/10.5281/zenodo.24759686
+- Current correction release: https://github.com/Ase-Labs-Ahmet-Ase/pm-world/releases/tag/v1.9.8-korrektur
+- Archived previous version (1.9.7-stufe3): https://doi.org/10.5281/zenodo.24759686
 - Machine-readable: `CITATION.cff`
 
 ## License

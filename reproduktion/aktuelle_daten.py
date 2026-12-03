@@ -184,7 +184,45 @@ PM_KONTEN = {
     "s08_stadt_bestellungen_mrd_we":("s08_stadt_bestellt","Tatsächliches Bestellbudget gemeinsamer Stadtvorhaben am Empfängerort."),
     "s08_stadt_bezahlt_mrd_we":("s08_stadt_bezahlt","Tatsächlich für gemeinsame Stadtvorhaben gezahlte Beträge am Empfängerort."),
 }
+# Öffentliche Kontrollfelder der kommunalen Stufen; Geldflüsse/Bestände wie oben /2.
+PM_KONTEN.update({
+    'stadt_3p_brutto_mrd_we': ('st2_3p_stadt', 'Im Jahr aus den dauerhaften drei Punkten an die Stadtkasse abgeführter Bruttozufluss.'),
+    'buerger_erstverteilung_mrd_we': ('s3_buerger_erstverteilung', 'Reguläre Bürgererstverteilung nach allen drei Punkte-Empfängern.'),
+    'stadt_infrastruktur_soll_mrd_we': ('st2_stadt_soll', 'Geplanter kommunaler Anteil der öffentlichen Investitionen.'),
+    'stadt_infrastruktur_bezahlt_mrd_we': ('st2_stadt_bezahlt', 'Nach Lieferungsrückgaben tatsächlich bezahlter kommunaler Investitionsanteil.'),
+    'stadt_infrastruktur_offen_mrd_we': ('st2_stadt_offen', 'Positive Lücke des kommunalen Investitionsanteils.'),
+    'stadt_gebuehren_mrd_we': ('st2_stadt_geb', 'Tatsächlich von Haushalten an die Stadt gezahlte Gebühren.'),
+    'stadt_ueberschuss_buergertopf_mrd_we': ('st2_stadt_ueberschuss', 'Tatsächlicher kommunaler Überschussrückfluss an den Bürgertopf.'),
+    'stadt_wohnungsbau_bezahlt_mrd_we': ('st2_bau_bezahlt', 'Tatsächlich bezahlter städtischer Wohnungsbau nach Nichtlieferungsrückgaben.'),
+    'stadt_wohnungen_bestand_mrd_we': ('st2_wohnungen', 'Städtischer Wohnungsbestand bewertet zu Preisen des Abschlussjahres; Bestand, kein Jahresfluss.'),
+    'stadt_mieteinnahmen_mrd_we': ('st2_miete', 'Im Jahr an die Stadt geflossene modellierte Mieten.'),
+    'stadt_3p_rueckgabe_mrd_we': ('st2_3p_rueck', 'Ungenutzte Drei-Punkte-Mittel an den Bürgertopf nach Erreichen des Wohnungsziels.'),
+    'stadt_zweckvorrat_anfang_mrd_we': ('st2_vorrat_anfang', 'Zweckvorrat zu Jahresbeginn vor sämtlichen Drei-Punkte-Zuflüssen; Bestand.'),
+    'stadt_zweckvorrat_neu_mrd_we': ('st2_vorrat_neu', 'Sämtliche Zugänge des Jahres in den kommunalen Drei-Punkte-Zweckvorrat.'),
+    'stadt_zweckvorrat_infrastruktur_mrd_we': ('st2_vorrat_infrastruktur', 'Tatsächlicher Verbrauch des Zweckvorrats für vorrangige Infrastruktur nach Rückgaben.'),
+    'stadt_zweckvorrat_wohnen_mrd_we': ('st2_vorrat_wohnen', 'Tatsächlicher Verbrauch des Zweckvorrats für Wohnungsbau nach Infrastruktur.'),
+    'stadt_zweckvorrat_anpassung_mrd_we': ('st2_vorrat_anpassung', 'Separat ausgewiesene Kürzung des Zweckvorrats auf vorhandene Liquidität; kein zusätzlicher Geldfluss.'),
+    'stadt_zweckvorrat_ende_mrd_we': ('st2_vorrat', 'Am Jahresende geführter Zweckvorrat; Bestand.'),
+    'stadtbetriebe_anlage_mrd_we': ('st3_inv', 'Von den Eigentümerstädten im Jahr bereitgestelltes Eigenkapital vor Rückgaben.'),
+    'stadtbetriebe_anlage_ausland_mrd_we': ('st3_inv_aussen', 'Im Ausland angelegter Teil dieses vorgesehenen kommunalen Eigenkapitals.'),
+    'stadtbetriebe_bezahlt_mrd_we': ('st3_bezahlt', 'Von den Eigentümerstädten nach Rückgaben tatsächlich für Anlagen eingesetztes Eigenkapital.'),
+    'stadtbetriebe_rueckgabe_mrd_we': ('st3_rueck', 'An die finanzierenden Eigentümerstädte zurückgezahltes nicht eingesetztes Eigenkapital.'),
+    'stadtbetriebe_zufluss_ziel_mrd_we': ('st3_inj_land', 'Eigenkapitalzufuhr aller Städte an Betriebe im Empfängerland vor Rückgaben.'),
+    'stadtbetriebe_rueckgabe_ziel_mrd_we': ('st3_rueck_land', 'Von Betrieben im Empfängerland an die Eigentümerstädte zurückgegebenes Eigenkapital.'),
+    'stadtbetriebe_anlagen_bezahlt_mrd_we': ('st3_anlagen_bezahlt', 'Kommunal finanzierter Teil der tatsächlich bezahlten Betriebsanlagen im Empfängerland.'),
+    'betriebsanlagen_insgesamt_bezahlt_mrd_we': ('st3_anlagen_gesamt', 'Alle im Empfängerland tatsächlich bezahlten Betriebsanlagen, sämtliche Finanzierungsquellen.'),
+    'stadtbetriebe_anlagenbudget_mrd_we': ('st3_anlagen_budget', 'Ursprünglich autorisiertes Anlagenbudget mit kommunaler Finanzierung vor dem Terminablauf.'),
+    'stadtbetriebe_neues_kapital_real_mrd_we': ('st3_kapital_neu', 'Neuer realer kommunaler Anlagenbestand im Empfängerland vor Abschreibung; konstante Modellpreise.'),
+    'stadtbetriebe_dividende_eigentum_mrd_we': ('st3_div', 'An Eigentümerstädte geflossene Dividenden, einschließlich Beteiligungen im Ausland.'),
+    'stadtbetriebe_dividende_ziel_mrd_we': ('st3_div_land', 'Von Betrieben im Empfängerland an kommunale Eigentümer ausgeschüttete Dividenden.'),
+    'stadtbetriebe_kapital_eigentum_mrd_we': ('st3_kapital', 'Bestand der Kapitalanteile aus Sicht der Eigentümerstädte, zu Ziel-Land-Preisen des Jahres.'),
+    'stadtbetriebe_kapital_ziel_mrd_we': ('st3_kapital_land', 'Kommunaler Kapitalbestand der Betriebe im Empfängerland zu Jahrespreisen.'),
+    'stadtbetriebe_freier_zuwachs_mrd_we': ('st3_frei', 'Für die Anlageberechnung verfügbarer kommunaler Kassenzuwachs vor Anlagequote und Kapazitätsgrenzen.'),
+    'stadtbetriebe_grenzsaldo_mrd_we': ('st3_grenz', 'Nettozufluss des Empfängerlands aus kommunalem Eigenkapital, Rückgaben und Dividenden; kann negativ sein.'),
+})
+
 FELDER = {
+    "dreipunkte_bemessungsgrundlage_mrd_we":"Gesamte reguläre Bemessungsgrundlage einschließlich später Einkünfte des Jahres; Bezugsgröße der stets erhobenen drei Punkte.",
     "lauf":"Eindeutige Kennung eines gespeicherten Modellpfades.",
     "rolle":"OHNE, PM0 oder PM50. PM50 erfasst im Modell die Hälfte der jeweils zusätzlich erreichbaren verbleibenden Basis.",
     "zeitraum":"historisch = 2006–2024, zukunft = 2027–2100. Beide sind nachgerechnete Modellzeiträume.",
@@ -220,6 +258,8 @@ def laufdaten(raw, ref, kal):
     fordern(name in LAEUFE and len(codes)==len(set(codes))==193 and codes==ref["codes"] and min(basis)>0,"Unpassende Länder oder Startgewichte")
     v = raw["werte"]
     if pm:
+        required_city={'st2_vorrat_anfang','st2_vorrat_neu','st2_vorrat_infrastruktur','st2_vorrat_wohnen','st2_vorrat_anpassung','st3_inj_land','st3_rueck_land','st3_anlagen_bezahlt','st3_anlagen_gesamt','st3_anlagen_budget','st3_kapital_neu'}
+        fordern(required_city<=set(v), 'Die neuen kommunalen Kontrollfelder fehlen; alte Roharchive dürfen nicht als korrigierte Reihe exportiert werden.')
         settings=raw["einstellungen"]
         fordern(settings.get("s08_nenner")==500 and not settings.get("s08_gleich_frei") and not settings.get("s08_start_frei")
                 and float(settings.get("hist_q",-1))==(.5 if name.endswith("50") else 0.),
@@ -255,6 +295,7 @@ def laufdaten(raw, ref, kal):
                   "personen_vor_gezielter_hilfe_unter_oertlicher_linie_mio":vor if pm else None}
         for label, (rawkey,_) in {**KONTEN,**PM_KONTEN}.items():
             fields[label]=[x/2 for x in werte(rawkey)] if rawkey in v and (pm or label in KONTEN) else None
+        fields["dreipunkte_bemessungsgrundlage_mrd_we"]=[sum(xs)/2 for xs in zip(werte("s3_basis"),werte("s3_basis_spaet1"),werte("s3_basis_spaet2"))] if pm else None
         for label,k in (("staat","s3_staat"),("rente","s3_rente")):
             fields[label+"_3p_netto_mrd_we"]=[(a-b)/2 for a,b in zip(werte(k+"_ein"),werte(k+"_rueck"))] if pm else None
         fields["gemeinsame_ansprueche_3p"]=[int(min(a,b)>1e-8) for a,b in zip(werte("s3_rente_luecke"),werte("s3_staat_luecke"))] if pm else None
@@ -326,7 +367,7 @@ def bauen(basis, laeufe, ziel, namen):
         fordern(raw["name"]==name and ref["name"]==refname,"Falscher Lauf im Archiv")
         w,c=laufdaten(raw,ref,kal)
         world.extend(w)
-        hashes[name]={"roh_sha256":sha(path.read_bytes()),"vergleich_ohne":refname,"laender":193,"jahre":len(w),"laenderjahre":len(c)}
+        hashes[name]={"roh_sha256":sha(path.read_bytes()),"roh_inhalt_sha256":sha(gzip.decompress(path.read_bytes())),"vergleich_ohne":refname,"laender":193,"jahre":len(w),"laenderjahre":len(c)}
         speichern(ziel/"laender"/(name+".csv.gz"),packe(csvbytes(c)))
         if hist:
             refhist= {"codes":ref["codes"],"werte":{"output":ref["werte"]["output"]}}
